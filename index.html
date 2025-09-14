@@ -1,0 +1,1236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Trip - Your Ultimate Travel Partner</title>
+    <meta name="description" content="Explore and book flights, hotels, and tours with The Trip. Discover popular destinations and special offers for your next adventure.">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🌍</text></svg>">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- 3D Globe Background -->
+    <canvas id="bg" aria-hidden="true"></canvas>
+    
+    <!-- Main UI Overlay -->
+    <div class="overlay-ui" role="application" aria-label="Interactive travel globe">
+        <!-- Main Globe Panel -->
+        <div class="ui-panel" id="ui-globe">
+            <h2 class="panel-title">Explore Global Adventures</h2>
+            <p class="panel-subtitle">Click on city markers to explore destinations or try our enhanced travel tools.</p>
+            <div class="panel-actions">
+                <button class="btn cta-btn" id="explore-ai-btn">
+                    <i class="fa-solid fa-wand-magic-sparkles"></i>
+                    Dream Weaver AI
+                </button>
+                <button class="btn account-btn" id="explore-oracle-btn">
+                    <i class="fa-solid fa-tarot-card"></i>
+                    Oracle Deck
+                </button>
+            </div>
+            <div class="globe-instructions">
+                <p><i class="fa-solid fa-computer-mouse"></i> Click markers to explore • <i class="fa-solid fa-keyboard"></i> Tab to navigate • <i class="fa-solid fa-plane"></i> Watch live flights</p>
+            </div>
+        </div>
+
+        <!-- Dream Weaver AI Panel -->
+        <div class="ui-panel" id="ui-dream-weaver" style="display: none;">
+            <h2 class="panel-title">Dream Weaver AI</h2>
+            <p class="panel-subtitle">Generate a custom travel image based on your wildest dreams.</p>
+            <div class="dream-weaver">
+                <form id="dream-form">
+                    <input type="text" id="dream-prompt" placeholder="e.g., A futuristic city on Mars" required>
+                    <button type="submit" class="btn cta-btn">Generate</button>
+                </form>
+                <div id="loading-spinner" style="display: none;">
+                    <i class="fa-solid fa-plane-up fa-spin"></i>
+                    <span>Crafting your dream trip...</span>
+                </div>
+                <div id="dream-gallery"></div>
+            </div>
+            <button class="btn account-btn back-btn" id="home-btn-dream">
+                <i class="fa-solid fa-arrow-left"></i> Back
+            </button>
+        </div>
+
+        <!-- Oracle Deck Panel -->
+        <div class="ui-panel" id="ui-oracle-deck" style="display: none;">
+            <h2 class="panel-title">Oracle Deck</h2>
+            <p class="panel-subtitle">Receive a mystical travel suggestion from our virtual deck of cards.</p>
+            <button class="btn cta-btn" id="draw-card-btn">
+                <i class="fa-solid fa-hand-sparkles"></i>
+                Draw a Card
+            </button>
+            <div id="oracle-result"></div>
+            <button class="btn account-btn back-btn" id="home-btn-oracle">
+                <i class="fa-solid fa-arrow-left"></i> Back
+            </button>
+        </div>
+
+        <!-- Destination Info Panel (populated dynamically) -->
+        <div class="ui-panel" id="ui-destination-info" style="display: none;">
+            <div id="destination-content">
+                <h2 class="panel-title" id="dest-name">Loading...</h2>
+                <p class="panel-subtitle" id="dest-description">Please wait...</p>
+                <div class="destination-stats">
+                    <div class="stat-item">
+                        <i class="fa-solid fa-users"></i>
+                        <span id="dest-population">--</span>
+                    </div>
+                    <div class="stat-item">
+                        <i class="fa-solid fa-clock"></i>
+                        <span id="dest-timezone">--</span>
+                    </div>
+                </div>
+            </div>
+            <div class="panel-actions">
+                <button class="btn cta-btn" onclick="window.open('booking.html', '_blank')">
+                    <i class="fa-solid fa-calendar-check"></i>
+                    Book Trip
+                </button>
+                <button class="btn account-btn" id="home-btn-destination">
+                    <i class="fa-solid fa-arrow-left"></i> Back
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Skip Link for Accessibility -->
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+    
+    <!-- Header -->
+    <header id="header">
+        <a href="index.html" title="Go to the homepage" class="logo" aria-label="The Trip Home">
+            <i class="fa-solid fa-earth-americas" aria-hidden="true"></i>
+            <h1>The Trip</h1>
+        </a>
+        <nav class="header-nav" role="navigation" aria-label="Main Navigation">
+            <ul>
+                <li><a href="index.html" class="active">Home</a></li>
+                <li><a href="destination.html">Destinations</a></li>
+                <li><a href="gallery.html">Gallery</a></li>
+                <li><a href="blog.html">Blog</a></li>
+                <li><a href="deals.html">Deals</a></li>
+                <li><a href="booking.html">Book Now</a></li>
+            </ul>
+        </nav>
+        <div class="header-right">
+            <button id="theme-toggle" class="btn theme-toggle-btn" aria-label="Toggle dark/light mode">
+                <i class="fa-solid fa-sun" aria-hidden="true"></i>
+                <i class="fa-solid fa-moon" aria-hidden="true"></i>
+            </button>
+            <a href="account.html" class="btn account-btn">
+                <i class="fa-regular fa-user" aria-hidden="true"></i>
+                <span>Account</span>
+            </a>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <div class="main-container">
+        <!-- Left Sidebar -->
+        <nav id="nav_bar" role="navigation" aria-label="Quick Actions">
+            <ul>
+                <li><a href="itinerary-builder.html" aria-label="Itinerary Builder"><i class="fa-solid fa-pen-ruler" aria-hidden="true"></i><span>Planner</span></a></li>
+                <li><a href="#hotels" aria-label="Hotels"><i class="fa-solid fa-hotel" aria-hidden="true"></i><span>Hotels</span></a></li>
+                <li><a href="#trains" aria-label="Trains"><i class="fa-solid fa-train" aria-hidden="true"></i><span>Trains</span></a></li>
+                <li><a href="#cabs" aria-label="Cabs"><i class="fa-solid fa-taxi" aria-hidden="true"></i><span>Cabs</span></a></li>
+                <li><a href="#offers" aria-label="Offers"><i class="fa-solid fa-ellipsis" aria-hidden="true"></i><span>Offers</span></a></li>
+            </ul>
+        </nav>
+
+        <!-- Content Wrapper -->
+        <div class="content-wrapper">
+            <!-- Main Content Area -->
+            <main id="main-content">
+                <!-- Home Content Below Globe -->
+                <div id="home-main-content">
+                    <!-- Trip Selector -->
+                    <section id="trip-selector" class="reveal">
+                        <h2 class="section-title" style="text-align: center; margin-bottom: 2rem;">Choose Your Adventure</h2>
+                        <div class="trip-choices">
+                            <a href="destination.html" class="card trip-choice parallax-element" style="background-image: url('https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?w=800&q=80');" data-parallax="0.3">
+                                <div class="trip-choice-overlay"></div>
+                                <div class="trip-choice-content">
+                                    <h3>National Tours</h3>
+                                    <p>Discover hidden gems in your homeland</p>
+                                    <div class="choice-features">
+                                        <span><i class="fa-solid fa-check"></i> Local Expertise</span>
+                                        <span><i class="fa-solid fa-check"></i> Cultural Immersion</span>
+                                        <span><i class="fa-solid fa-check"></i> Hidden Gems</span>
+                                    </div>
+                                </div>
+                            </a>
+                            <a href="destination.html" class="card trip-choice parallax-element" style="background-image: url('https://images.unsplash.com/photo-1621945909946-ecac9ed9dcf4?q=80');" data-parallax="0.3">
+                                <div class="trip-choice-overlay"></div>
+                                <div class="trip-choice-content">
+                                    <h3>International Tours</h3>
+                                    <p>Explore exotic destinations worldwide</p>
+                                    <div class="choice-features">
+                                        <span><i class="fa-solid fa-check"></i> Global Network</span>
+                                        <span><i class="fa-solid fa-check"></i> Multi-language Support</span>
+                                        <span><i class="fa-solid fa-check"></i> Visa Assistance</span>
+                                    </div>
+                                </div>
+                            </a>
+                        </div>
+                    </section>
+
+                    <!-- Smart Search -->
+                    <section id="smart-search" class="reveal">
+                        <div class="search-container">
+                            <div class="search-tabs">
+                                <button class="btn tab-btn tab active" type="button" data-tab="private">
+                                    <i class="fa-solid fa-person-hiking" aria-hidden="true"></i> 
+                                    Private Tours
+                                </button>
+                                <button class="btn tab-btn tab" type="button" data-tab="corporate">
+                                    <i class="fa-solid fa-briefcase" aria-hidden="true"></i> 
+                                    Corporate Tours
+                                </button>
+                                <button class="btn tab-btn tab" type="button" data-tab="group">
+                                    <i class="fa-solid fa-users" aria-hidden="true"></i> 
+                                    Group Tours
+                                </button>
+                            </div>
+                            <div class="search-form-container">
+                                <div class="form-field">
+                                    <i class="fa-solid fa-location-dot" aria-hidden="true"></i>
+                                    <div class="field-content">
+                                        <label for="location-search">Destination</label>
+                                        <input type="text" id="location-search" placeholder="Where are you going?" autocomplete="off">
+                                    </div>
+                                </div>
+                                <div class="form-field">
+                                    <i class="fa-solid fa-calendar-days" aria-hidden="true"></i>
+                                    <div class="field-content">
+                                        <label>Dates</label>
+                                        <span>Sep 8 - Sep 15</span>
+                                    </div>
+                                </div>
+                                <div class="form-field">
+                                    <i class="fa-solid fa-users" aria-hidden="true"></i>
+                                    <div class="field-content">
+                                        <label>Travelers</label>
+                                        <span>2 travelers, 1 room</span>
+                                    </div>
+                                </div>
+                                <button class="btn search-btn" type="button" aria-label="Search destinations">
+                                    <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Popular Destinations -->
+                    <section id="destinations" class="reveal">
+                        <h2>Popular Destinations</h2>
+                        <p class="section-subtitle">Discover breathtaking locations that capture the hearts of millions of travelers.</p>
+                        <div class="destinations-grid">
+                            <a href="destination.html" class="card destination-card parallax-element" data-parallax="0.2">
+                                <img src="https://plus.unsplash.com/premium_photo-1661914178431-fc899737a386?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MjJ8fHBhcmlzJTIwZXZlbmluZyUyMGVsZmlsJTIwdG93ZXJ8ZW58MHx8MHx8fDA%3D" alt="Eiffel Tower illuminated at night in Paris" loading="lazy">
+                                <div class="destination-overlay">
+                                    <h3>Paris, France</h3>
+                                    <p>City of Light & Romance</p>
+                                    <div class="destination-stats">
+                                        <span><i class="fa-solid fa-star"></i> 4.8</span>
+                                        <span><i class="fa-solid fa-camera"></i> 12.5k</span>
+                                    </div>
+                                </div>
+                            </a>
+                            
+                            <a href="destination.html" class="card destination-card parallax-element" data-parallax="0.2">
+                                <img src="https://images.unsplash.com/photo-1515238152791-8216bfdf89a7?w=800&q=80" alt="Overwater bungalows in crystal clear waters of the Maldives" loading="lazy">
+                                <div class="destination-overlay">
+                                    <h3>Maldives</h3>
+                                    <p>Tropical Paradise</p>
+                                    <div class="destination-stats">
+                                        <span><i class="fa-solid fa-star"></i> 4.9</span>
+                                        <span><i class="fa-solid fa-camera"></i> 8.9k</span>
+                                    </div>
+                                </div>
+                            </a>
+                            
+                            <a href="destination.html" class="card destination-card parallax-element" data-parallax="0.2">
+                                <img src="https://images.unsplash.com/photo-1542051841857-5f90071e7989?w=800&q=80" alt="Busy streets and neon lights of Tokyo at night" loading="lazy">
+                                <div class="destination-overlay">
+                                    <h3>Tokyo, Japan</h3>
+                                    <p>Modern Meets Traditional</p>
+                                    <div class="destination-stats">
+                                        <span><i class="fa-solid fa-star"></i> 4.7</span>
+                                        <span><i class="fa-solid fa-camera"></i> 15.2k</span>
+                                    </div>
+                                </div>
+                            </a>
+                            
+                            <a href="destination.html" class="card destination-card parallax-element" data-parallax="0.2">
+                                <img src="https://images.unsplash.com/photo-1546436836-07a91091f160?w=800&q=80" alt="The Statue of Liberty with Manhattan skyline in background" loading="lazy">
+                                <div class="destination-overlay">
+                                    <h3>New York, USA</h3>
+                                    <p>The City That Never Sleeps</p>
+                                    <div class="destination-stats">
+                                        <span><i class="fa-solid fa-star"></i> 4.6</span>
+                                        <span><i class="fa-solid fa-camera"></i> 22.1k</span>
+                                    </div>
+                                </div>
+                            </a>
+                        </div>
+                    </section>
+
+                    <!-- Interactive Features Showcase -->
+                    <section id="interactive-features" class="reveal">
+                        <h2>Explore Our Interactive Features</h2>
+                        <div class="features-grid">
+                            <div class="card feature-card">
+                                <div class="feature-icon">
+                                    <i class="fa-solid fa-globe-americas"></i>
+                                </div>
+                                <h3>3D Globe Explorer</h3>
+                                <p>Navigate our interactive 3D globe to discover destinations with real-time flight tracking and clickable city markers.</p>
+                                <a href="#" class="feature-link" onclick="document.querySelector('.overlay-ui').scrollIntoView()">
+                                    Try Now <i class="fa-solid fa-arrow-right"></i>
+                                </a>
+                            </div>
+                            
+                            <div class="card feature-card">
+                                <div class="feature-icon">
+                                    <i class="fa-solid fa-images"></i>
+                                </div>
+                                <h3>360° Virtual Tours</h3>
+                                <p>Experience destinations before you visit with immersive 360° virtual reality tours of landmarks and attractions.</p>
+                                <a href="gallery.html" class="feature-link">
+                                    Explore <i class="fa-solid fa-arrow-right"></i>
+                                </a>
+                            </div>
+                            
+                            <div class="card feature-card">
+                                <div class="feature-icon">
+                                    <i class="fa-solid fa-calendar-plus"></i>
+                                </div>
+                                <h3>Smart Itinerary Builder</h3>
+                                <p>Create perfect travel plans with our AI-powered drag & drop itinerary builder with route optimization.</p>
+                                <a href="itinerary-builder.html" class="feature-link">
+                                    Plan Trip <i class="fa-solid fa-arrow-right"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Special Offers -->
+                    <section id="offers" class="reveal">
+                        <h2>Exclusive Travel Deals</h2>
+                        <p class="section-subtitle">Don't miss out on these limited-time offers for your dream vacation.</p>
+                        <div class="offers-grid">
+                            <div class="card offer-card spotlight-offer">
+                                <div class="offer-badge">
+                                    <i class="fa-solid fa-fire"></i>
+                                    Hot Deal
+                                </div>
+                                <div class="offer-content">
+                                    <h3>20% Off European Adventures</h3>
+                                    <div class="offer-details">
+                                        <ul>
+                                            <li><i class="fa-solid fa-check"></i> 10 Amazing Destinations</li>
+                                            <li><i class="fa-solid fa-check"></i> Expert Local Guides</li>
+                                            <li><i class="fa-solid fa-check"></i> All-Inclusive Packages</li>
+                                            <li><i class="fa-solid fa-check"></i> 24/7 Support</li>
+                                        </ul>
+                                    </div>
+                                    <div class="offer-pricing">
+                                        <span class="original-price">$1,299</span>
+                                        <span class="offer-price">$1,039</span>
+                                        <span class="savings">Save $260</span>
+                                    </div>
+                                    <a href="deals.html" class="btn cta-btn">
+                                        <i class="fa-solid fa-tags"></i>
+                                        Claim Deal
+                                    </a>
+                                </div>
+                            </div>
+                            
+                            <div class="card offer-card">
+                                <div class="offer-content">
+                                    <h3>Flight + Hotel Bundles</h3>
+                                    <p>Book flights and hotels together to unlock exclusive savings of up to 15% off your total booking.</p>
+                                    <div class="offer-highlight">
+                                        <i class="fa-solid fa-percentage"></i>
+                                        <span>Up to 15% OFF</span>
+                                    </div>
+                                    <a href="deals.html" class="btn cta-btn">Find Bundles</a>
+                                </div>
+                            </div>
+                            
+                            <div class="card offer-card">
+                                <div class="offer-content">
+                                    <h3>Student Traveler Discounts</h3>
+                                    <p>Verify your student status and access exclusive discounts on flights, accommodations, and tours.</p>
+                                    <div class="offer-highlight">
+                                        <i class="fa-solid fa-graduation-cap"></i>
+                                        <span>Student Special</span>
+                                    </div>
+                                    <a href="deals.html" class="btn cta-btn">Get Verified</a>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Testimonials -->
+                    <section id="testimonials" class="reveal">
+                        <h2>What Travelers Say</h2>
+                        <div class="testimonials-slider">
+                            <div class="testimonial-track">
+                                <div class="card testimonial-card">
+                                    <div class="testimonial-rating">
+                                        <i class="fa-solid fa-star"></i>
+                                        <i class="fa-solid fa-star"></i>
+                                        <i class="fa-solid fa-star"></i>
+                                        <i class="fa-solid fa-star"></i>
+                                        <i class="fa-solid fa-star"></i>
+                                    </div>
+                                    <p>"The 3D globe feature made planning our trip so engaging! We discovered destinations we never would have considered otherwise."</p>
+                                    <div class="testimonial-author">
+                                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&h=100&fit=crop&crop=face" alt="Michael Chen" loading="lazy">
+                                        <div>
+                                            <strong>Michael Chen</strong>
+                                            <span>Digital Nomad</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="card testimonial-card">
+                                    <div class="testimonial-rating">
+                                        <i class="fa-solid fa-star"></i>
+                                        <i class="fa-solid fa-star"></i>
+                                        <i class="fa-solid fa-star"></i>
+                                        <i class="fa-solid fa-star"></i>
+                                        <i class="fa-solid fa-star"></i>
+                                    </div>
+                                    <p>"The itinerary builder saved us hours of planning. The AI suggestions were spot-on and helped us optimize our route perfectly."</p>
+                                    <div class="testimonial-author">
+                                        <img src="https://images.unsplash.com/photo-1494790108755-2616b612b495?w=100&h=100&fit=crop&crop=face" alt="Sarah Johnson" loading="lazy">
+                                        <div>
+                                            <strong>Sarah Johnson</strong>
+                                            <span>Travel Blogger</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="card testimonial-card">
+                                    <div class="testimonial-rating">
+                                        <i class="fa-solid fa-star"></i>
+                                        <i class="fa-solid fa-star"></i>
+                                        <i class="fa-solid fa-star"></i>
+                                        <i class="fa-solid fa-star"></i>
+                                        <i class="fa-solid fa-star"></i>
+                                    </div>
+                                    <p>"Amazing virtual tours! We could explore destinations before booking, which gave us confidence in our choices. Highly recommended!"</p>
+                                    <div class="testimonial-author">
+                                        <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=100&h=100&fit=crop&crop=face" alt="David Rodriguez" loading="lazy">
+                                        <div>
+                                            <strong>David Rodriguez</strong>
+                                            <span>Family Traveler</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+            </main>
+
+            <!-- Footer -->
+            <footer class="site-footer reveal" role="contentinfo">
+                <div class="footer-grid">
+                    <div class="footer-section">
+                        <h3>The Trip</h3>
+                        <p>Your ultimate travel companion for discovering amazing destinations and creating unforgettable memories around the world.</p>
+                        <div class="footer-social">
+                            <a href="#" aria-label="Follow us on Facebook"><i class="fa-brands fa-facebook"></i></a>
+                            <a href="#" aria-label="Follow us on Twitter"><i class="fa-brands fa-twitter"></i></a>
+                            <a href="#" aria-label="Follow us on Instagram"><i class="fa-brands fa-instagram"></i></a>
+                            <a href="#" aria-label="Follow us on YouTube"><i class="fa-brands fa-youtube"></i></a>
+                        </div>
+                    </div>
+                    <div class="footer-section">
+                        <h3>Quick Links</h3>
+                        <ul class="footer-links">
+                            <li><a href="destination.html">Destinations</a></li>
+                            <li><a href="gallery.html">Gallery</a></li>
+                            <li><a href="blog.html">Travel Blog</a></li>
+                            <li><a href="deals.html">Special Offers</a></li>
+                            <li><a href="about.html">About Us</a></li>
+                            <li><a href="contact.html">Contact</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-section">
+                        <h3>Travel Services</h3>
+                        <ul class="footer-links">
+                            <li><a href="booking.html">Flight Booking</a></li>
+                            <li><a href="booking.html">Hotel Reservations</a></li>
+                            <li><a href="itinerary-builder.html">Trip Planning</a></li>
+                            <li><a href="#">Travel Insurance</a></li>
+                            <li><a href="#">Visa Services</a></li>
+                            <li><a href="#">24/7 Support</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-section">
+                        <h3>Stay Updated</h3>
+                        <p>Subscribe to get the latest travel deals, destination guides, and exclusive offers.</p>
+                        <form class="subscribe-form" role="form" aria-label="Newsletter subscription">
+                            <input type="email" placeholder="Enter your email" required aria-label="Email address">
+                            <button type="submit" class="btn cta-btn" aria-label="Subscribe to newsletter">
+                                <i class="fa-solid fa-paper-plane"></i>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+                <div class="footer-bottom">
+                    <p>&copy; 2025 The Trip. All Rights Reserved. | <a href="#">Privacy Policy</a> | <a href="#">Terms of Service</a> | <a href="#">Sitemap</a></p>
+                </div>
+            </footer>
+        </div>
+    </div>
+
+    <!-- Right Floating Sidebar -->
+    <aside id="nav_up" role="complementary" aria-label="User Actions">
+        <nav>
+            <ul>
+                <li><a href="account.html" data-tooltip="My Account" aria-label="My Account"><i class="fa-solid fa-user-gear" aria-hidden="true"></i></a></li>
+                <li><a href="contact.html" data-tooltip="Help Center" aria-label="Help Center"><i class="fa-solid fa-circle-question" aria-hidden="true"></i></a></li>
+                <li><a href="#" data-tooltip="Logout" aria-label="Logout" class="logout-icon-btn"><i class="fa-solid fa-arrow-right-from-bracket" aria-hidden="true"></i></a></li>
+            </ul>
+        </nav>
+    </aside>
+
+    <!-- Live Region for Screen Readers -->
+    <div id="live-region" aria-live="polite" aria-atomic="true" class="sr-only"></div>
+
+    <!-- Three.js and Enhanced Globe Script -->
+    <script type="importmap">
+    {
+        "imports": {
+            "three": "https://cdn.jsdelivr.net/npm/three@0.157.0/build/three.module.js",
+            "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.157.0/examples/jsm/",
+            "gsap": "https://cdn.jsdelivr.net/npm/gsap@3.12.5/+esm"
+        }
+    }
+    </script>
+
+    <script type="module">
+        import * as THREE from 'three';
+        import { gsap } from 'gsap';
+        import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+        import { initGlobeMarkers } from './src/js/globe-markers.js';
+
+        // Enhanced Scene Setup
+        const scene = new THREE.Scene();
+        const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+        const renderer = new THREE.WebGLRenderer({
+            canvas: document.querySelector('#bg'),
+            antialias: true,
+            alpha: true,
+            powerPreference: 'high-performance'
+        });
+        
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+        renderer.setSize(window.innerWidth, window.innerHeight);
+        renderer.setClearColor(0x000000, 0);
+        renderer.outputColorSpace = THREE.SRGBColorSpace;
+        renderer.toneMapping = THREE.ACESFilmicToneMapping;
+        renderer.toneMappingExposure = 1.2;
+        renderer.shadowMap.enabled = true;
+        renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+        
+        camera.position.set(0, 0, 5);
+
+        // Enhanced Lighting System
+        const ambientLight = new THREE.AmbientLight(0x404040, 0.4);
+        scene.add(ambientLight);
+
+        const sunLight = new THREE.DirectionalLight(0xffffff, 1.2);
+        sunLight.position.set(5, 3, 5);
+        sunLight.castShadow = true;
+        sunLight.shadow.mapSize.width = 2048;
+        sunLight.shadow.mapSize.height = 2048;
+        sunLight.shadow.camera.near = 0.5;
+        sunLight.shadow.camera.far = 500;
+        scene.add(sunLight);
+
+        // Rim lighting for depth
+        const rimLight = new THREE.DirectionalLight(0x4a90e2, 0.3);
+        rimLight.position.set(-5, 2, -5);
+        scene.add(rimLight);
+
+        // Enhanced Globe Setup
+        const globeGroup = new THREE.Group();
+        scene.add(globeGroup);
+
+        const textureLoader = new THREE.TextureLoader();
+        
+        // High-quality Earth textures
+        const earthMaterial = new THREE.MeshPhongMaterial({
+            map: textureLoader.load('https://cdn.jsdelivr.net/npm/three@0.157.0/examples/textures/planets/earth_atmos_2048.jpg'),
+            bumpMap: textureLoader.load('https://cdn.jsdelivr.net/npm/three@0.157.0/examples/textures/planets/earth_normal_2048.jpg'),
+            bumpScale: 0.05,
+            specularMap: textureLoader.load('https://cdn.jsdelivr.net/npm/three@0.157.0/examples/textures/planets/earth_specular_2048.jpg'),
+            specular: new THREE.Color(0x333333),
+            shininess: 12,
+            transparent: false,
+        });
+
+        const earthGeometry = new THREE.SphereGeometry(2, 128, 128);
+        const earth = new THREE.Mesh(earthGeometry, earthMaterial);
+        earth.castShadow = true;
+        earth.receiveShadow = true;
+        globeGroup.add(earth);
+
+        // Enhanced cloud layer
+        const cloudMaterial = new THREE.MeshPhongMaterial({
+            map: textureLoader.load('https://cdn.jsdelivr.net/npm/three@0.157.0/examples/textures/planets/earth_clouds_1024.png'),
+            transparent: true,
+            opacity: 0.4,
+            depthWrite: false,
+            blending: THREE.AdditiveBlending
+        });
+        const clouds = new THREE.Mesh(new THREE.SphereGeometry(2.03, 64, 64), cloudMaterial);
+        globeGroup.add(clouds);
+
+        // Atmospheric glow effect
+        const atmosphereGeometry = new THREE.SphereGeometry(2.1, 32, 32);
+        const atmosphereMaterial = new THREE.ShaderMaterial({
+            uniforms: {
+                time: { value: 0 }
+            },
+            vertexShader: `
+                varying vec3 vNormal;
+                varying vec3 vPosition;
+                void main() {
+                    vNormal = normalize(normalMatrix * normal);
+                    vPosition = position;
+                    gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+                }
+            `,
+            fragmentShader: `
+                uniform float time;
+                varying vec3 vNormal;
+                varying vec3 vPosition;
+                void main() {
+                    float intensity = pow(0.7 - dot(vNormal, vec3(0.0, 0.0, 1.0)), 2.0);
+                    vec3 atmosphere = vec3(0.3, 0.6, 1.0) * intensity;
+                    gl_FragColor = vec4(atmosphere, intensity * 0.3);
+                }
+            `,
+            transparent: true,
+            blending: THREE.AdditiveBlending,
+            side: THREE.BackSide
+        });
+        const atmosphere = new THREE.Mesh(atmosphereGeometry, atmosphereMaterial);
+        globeGroup.add(atmosphere);
+
+        // Enhanced starfield with nebula effect
+        const starVertices = [];
+        const starColors = [];
+        for (let i = 0; i < 15000; i++) {
+            const x = (Math.random() - 0.5) * 2000;
+            const y = (Math.random() - 0.5) * 2000;
+            const z = (Math.random() - 0.5) * 2000;
+            starVertices.push(x, y, z);
+            
+            // Vary star colors for realism
+            const color = new THREE.Color();
+            color.setHSL(Math.random() * 0.1 + 0.55, 0.3, Math.random() * 0.5 + 0.5);
+            starColors.push(color.r, color.g, color.b);
+        }
+
+        const starGeometry = new THREE.BufferGeometry();
+        starGeometry.setAttribute('position', new THREE.Float32BufferAttribute(starVertices, 3));
+        starGeometry.setAttribute('color', new THREE.Float32BufferAttribute(starColors, 3));
+
+        const starMaterial = new THREE.PointsMaterial({
+            size: 0.12,
+            transparent: true,
+            vertexColors: true,
+            blending: THREE.AdditiveBlending,
+            sizeAttenuation: false
+        });
+
+        const stars = new THREE.Points(starGeometry, starMaterial);
+        scene.add(stars);
+
+        // Enhanced Controls
+        const controls = new OrbitControls(camera, renderer.domElement);
+        controls.enableDamping = true;
+        controls.dampingFactor = 0.05;
+        controls.minDistance = 3.5;
+        controls.maxDistance = 12;
+        controls.enablePan = false;
+        controls.maxPolarAngle = Math.PI;
+        controls.minPolarAngle = 0;
+        controls.autoRotate = false;
+        controls.autoRotateSpeed = 0.1;
+
+        // Initialize Enhanced Globe Markers
+        const markersApi = initGlobeMarkers({
+            scene, 
+            camera, 
+            renderer, 
+            globeGroup, 
+            controls,
+            uiPanelCallback: (meta) => {
+                showDestinationPanel(meta);
+            }
+        });
+
+        // UI Panel Management
+        function showDestinationPanel(destinationData) {
+            // Update destination panel content
+            document.getElementById('dest-name').textContent = destinationData.name;
+            document.getElementById('dest-description').textContent = destinationData.summary;
+            document.getElementById('dest-population').textContent = destinationData.population || 'N/A';
+            document.getElementById('dest-timezone').textContent = destinationData.timezone || 'N/A';
+            
+            showPanel('ui-destination-info');
+        }
+
+        function showPanel(panelId) {
+            const panels = document.querySelectorAll('.ui-panel');
+            panels.forEach(panel => {
+                if (panel.id === panelId) {
+                    panel.style.display = 'flex';
+                    gsap.fromTo(panel,
+                        { opacity: 0, scale: 0.8, y: 30 },
+                        { opacity: 1, scale: 1, y: 0, duration: 0.5, ease: 'back.out(1.7)' }
+                    );
+                } else {
+                    gsap.to(panel, {
+                        opacity: 0,
+                        scale: 0.8,
+                        y: -30,
+                        duration: 0.3,
+                        ease: 'power2.in',
+                        onComplete: () => {
+                            panel.style.display = 'none';
+                        }
+                    });
+                }
+            });
+        }
+
+        // Enhanced Animation Loop
+        const clock = new THREE.Clock();
+        let time = 0;
+
+        function animate() {
+            const delta = clock.getDelta();
+            time += delta;
+            requestAnimationFrame(animate);
+
+            // Smooth earth rotation
+            earth.rotation.y += 0.0008;
+            
+            // Slightly faster cloud rotation for realism
+            clouds.rotation.y += 0.0012;
+            clouds.rotation.x += 0.0001;
+            
+            // Gentle star field animation
+            stars.rotation.y += 0.00008;
+            stars.rotation.x += 0.00003;
+            
+            // Update atmosphere shader
+            if (atmosphereMaterial.uniforms.time) {
+                atmosphereMaterial.uniforms.time.value = time;
+            }
+
+            // Update markers system
+            if (markersApi && typeof markersApi.update === 'function') {
+                markersApi.update(delta);
+            }
+
+            // Smooth camera controls
+            controls.update();
+            
+            // Render the scene
+            renderer.render(scene, camera);
+        }
+
+        animate();
+
+        // Enhanced Resize Handling
+        function handleResize() {
+            const width = window.innerWidth;
+            const height = window.innerHeight;
+            
+            camera.aspect = width / height;
+            camera.updateProjectionMatrix();
+            
+            renderer.setSize(width, height);
+            renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+        }
+
+        window.addEventListener('resize', handleResize, { passive: true });
+
+        // Performance monitoring
+        let frameCount = 0;
+        let lastTime = performance.now();
+
+        function monitorPerformance() {
+            frameCount++;
+            const currentTime = performance.now();
+            
+            if (currentTime - lastTime >= 1000) {
+                const fps = Math.round((frameCount * 1000) / (currentTime - lastTime));
+                console.log(`🎯 Globe Performance: ${fps} FPS | Active Flights: ${markersApi.getActiveFlights()}`);
+                
+                // Adjust quality based on performance
+                if (fps < 30 && renderer.getPixelRatio() > 1) {
+                    renderer.setPixelRatio(1);
+                    console.log('📊 Reduced pixel ratio for better performance');
+                } else if (fps > 50 && renderer.getPixelRatio() < 2) {
+                    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+                    console.log('📊 Increased pixel ratio for better quality');
+                }
+                
+                frameCount = 0;
+                lastTime = currentTime;
+            }
+            
+            requestAnimationFrame(monitorPerformance);
+        }
+        
+        // Start performance monitoring
+        requestAnimationFrame(monitorPerformance);
+
+        // UI Event Handlers
+        document.getElementById('home-btn-destination')?.addEventListener('click', () => {
+            markersApi.resetView();
+            showPanel('ui-globe');
+        });
+
+        // Expose some globals for debugging
+        window.globeDebug = {
+            scene,
+            camera,
+            renderer,
+            controls,
+            markersApi,
+            performance: { frameCount, lastTime }
+        };
+
+        console.log('🌍 Enhanced 3D Globe loaded with real-time flight tracking');
+    </script>
+
+    <!-- Enhanced Main JavaScript -->
+    <script type="module" src="src/js/main.js"></script>
+
+    <!-- Additional Styles for Enhanced Features -->
+    <style>
+        .trip-choices {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 2rem;
+        }
+
+        .trip-choice {
+            position: relative;
+            min-height: 400px;
+            border-radius: 20px;
+            overflow: hidden;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            cursor: pointer;
+        }
+
+        .trip-choice:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+        }
+
+        .trip-choice-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, rgba(0,0,0,0.4), rgba(0,0,0,0.8));
+            transition: background 0.4s ease;
+        }
+
+        .trip-choice:hover .trip-choice-overlay {
+            background: linear-gradient(135deg, rgba(0,0,0,0.2), rgba(0,0,0,0.6));
+        }
+
+        .trip-choice-content {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: 3rem 2rem;
+            color: white;
+            z-index: 2;
+        }
+
+        .trip-choice-content h3 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 10px rgba(0,0,0,0.7);
+        }
+
+        .trip-choice-content p {
+            font-size: 1.1rem;
+            margin-bottom: 1.5rem;
+            opacity: 0.9;
+        }
+
+        .choice-features {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .choice-features span {
+            font-size: 0.9rem;
+            opacity: 0;
+            transform: translateY(10px);
+            transition: all 0.3s ease;
+            transition-delay: calc(var(--i, 0) * 0.1s);
+        }
+
+        .trip-choice:hover .choice-features span {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .destinations-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .destination-card {
+            position: relative;
+            height: 350px;
+            border-radius: 16px;
+            overflow: hidden;
+            transition: all 0.4s ease;
+            cursor: pointer;
+        }
+
+        .destination-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+        }
+
+        .destination-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.4s ease;
+        }
+
+        .destination-card:hover img {
+            transform: scale(1.05);
+        }
+
+        .destination-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(0,0,0,0.8), transparent 60%);
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding: 2rem;
+            color: white;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .destination-card:hover .destination-overlay {
+            opacity: 1;
+        }
+
+        .destination-overlay h3 {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .destination-overlay p {
+            margin-bottom: 1rem;
+            opacity: 0.9;
+        }
+
+        .destination-stats {
+            display: flex;
+            gap: 1rem;
+            font-size: 0.9rem;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .feature-card {
+            text-align: center;
+            padding: 3rem 2rem;
+            transition: all 0.3s ease;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+        }
+
+        .feature-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, var(--color-brand), var(--color-accent));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 2rem;
+            font-size: 2rem;
+            color: white;
+        }
+
+        .feature-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .feature-card p {
+            color: var(--text-secondary);
+            margin-bottom: 2rem;
+            line-height: 1.6;
+        }
+
+        .feature-link {
+            color: var(--color-brand);
+            font-weight: 600;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .feature-link:hover {
+            color: var(--color-accent);
+        }
+
+        .offers-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr;
+            gap: 2rem;
+        }
+
+        .spotlight-offer {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 0;
+        }
+
+        .offer-badge {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: #ff6b35;
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            z-index: 2;
+        }
+
+        .offer-content {
+            position: relative;
+            z-index: 1;
+            padding: 2rem;
+        }
+
+        .offer-details ul {
+            list-style: none;
+            padding: 0;
+            margin: 1.5rem 0;
+        }
+
+        .offer-details li {
+            padding: 0.3rem 0;
+            font-size: 0.9rem;
+        }
+
+        .offer-pricing {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin: 1.5rem 0;
+            flex-wrap: wrap;
+        }
+
+        .original-price {
+            font-size: 0.9rem;
+            text-decoration: line-through;
+            opacity: 0.7;
+        }
+
+        .offer-price {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #ffd700;
+        }
+
+        .savings {
+            background: rgba(255,255,255,0.2);
+            padding: 0.3rem 0.8rem;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .offer-highlight {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin: 1rem 0;
+            padding: 1rem;
+            background: rgba(var(--color-brand-rgb, 0,123,255), 0.1);
+            border-radius: 8px;
+            color: var(--color-brand);
+            font-weight: 600;
+        }
+
+        .testimonials-slider {
+            overflow: hidden;
+            margin: 2rem 0;
+        }
+
+        .testimonial-track {
+            display: flex;
+            gap: 2rem;
+            animation: testimonialScroll 30s linear infinite;
+        }
+
+        .testimonial-card {
+            flex: 0 0 350px;
+            padding: 2rem;
+            text-align: left;
+        }
+
+        .testimonial-rating {
+            color: #ffd700;
+            margin-bottom: 1rem;
+        }
+
+        .testimonial-card p {
+            font-style: italic;
+            line-height: 1.6;
+            margin-bottom: 2rem;
+            color: var(--text-secondary);
+        }
+
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .testimonial-author img {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        .testimonial-author strong {
+            display: block;
+            font-weight: 600;
+        }
+
+        .testimonial-author span {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+        }
+
+        .footer-social {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .footer-social a {
+            width: 40px;
+            height: 40px;
+            background: var(--bg-base);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+
+        .footer-social a:hover {
+            background: var(--color-brand);
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        .globe-instructions {
+            margin-top: 2rem;
+            padding: 1rem;
+            background: rgba(255,255,255,0.05);
+            border-radius: 8px;
+            font-size: 0.9rem;
+            color: rgba(255,255,255,0.8);
+            text-align: center;
+        }
+
+        .globe-instructions i {
+            margin-right: 0.5rem;
+            color: var(--color-brand);
+        }
+
+        .sr-only {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            border: 0;
+        }
+
+        @keyframes testimonialScroll {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        @media (max-width: 992px) {
+            .offers-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .trip-choices {
+                grid-template-columns: 1fr;
+            }
+            
+            .testimonial-track {
+                animation-play-state: paused;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .trip-choice-content h3 {
+                font-size: 2rem;
+            }
+            
+            .feature-card {
+                padding: 2rem 1rem;
+            }
+            
+            .testimonial-card {
+                flex: 0 0 280px;
+            }
+        }
+    </style>
+</body>
+</html>

@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Travel Blog - The Trip</title>
+    <meta name="description" content="Read expert travel tips, destination guides, and inspiring stories from The Trip's official blog.">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🌍</text></svg>">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+    <header id="header">
+        <a href="index.html" class="logo" aria-label="The Trip Home">
+            <i class="fa-solid fa-earth-americas"></i>
+            <h1>The Trip</h1>
+        </a>
+        <nav class="header-nav" role="navigation" aria-label="Main Navigation">
+           <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="destination.html">Destinations</a></li>
+                <li><a href="blog.html" class="active">Blog</a></li>
+                <li><a href="deals.html">Deals</a></li>
+                <li><a href="booking.html">Book Now</a></li>
+            </ul>
+        </nav>
+        <div class="header-right">
+            <button id="theme-toggle" class="btn theme-toggle-btn" aria-label="Toggle dark/light mode">
+                <i class="fa-solid fa-sun"></i>
+                <i class="fa-solid fa-moon"></i>
+            </button>
+            <a href="account.html" class="btn account-btn"><i class="fa-regular fa-user"></i><span>Account</span></a>
+        </div>
+    </header>
+    <div class="main-container">
+        <nav id="nav_bar" role="navigation" aria-label="Quick Actions">
+            <ul>
+                 <li><a href="itinerary-builder.html" aria-label="Itinerary Builder"><i class="fa-solid fa-pen-ruler"></i><span>Planner</span></a></li>
+                <li><a href="#" aria-label="Hotels"><i class="fa-solid fa-hotel"></i><span>Hotels</span></a></li>
+                <li><a href="#" aria-label="Trains"><i class="fa-solid fa-train"></i><span>Trains</span></a></li>
+                <li><a href="#" aria-label="Cabs"><i class="fa-solid fa-taxi"></i><span>Cabs</span></a></li>
+                <li><a href="index.html#offers" aria-label="Offers"><i class="fa-solid fa-ellipsis"></i><span>Offers</span></a></li>
+            </ul>
+        </nav>
+        <div class="content-wrapper">
+            <main id="main-content" class="blog-page-main">
+                <section class="blog-hero reveal">
+                    <h2>The Trip Blog</h2>
+                    <p class="section-subtitle">Your source for travel inspiration, expert guides, and stories from around the world.</p>
+                </section>
+
+                <section class="featured-post-section reveal">
+                    <div class="card featured-post">
+                        <img src="https://images.unsplash.com/photo-1508672019048-805c876b67e2?w=800&q=80" alt="The Colosseum in Rome" class="featured-post-img">
+                        <div class="featured-post-content">
+                            <div class="post-meta">
+                                <span class="post-category" data-category="History">History</span>
+                                <span>Sep 10, 2025</span>
+                            </div>
+                            <h3>An Essential Guide to Rome's Ancient Wonders</h3>
+                            <p>Walk through history as we explore the Colosseum, Roman Forum, and Pantheon. Discover the stories behind these timeless marvels...</p>
+                            <a href="blog-post.html" class="btn cta-btn">Read More</a>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="blog-controls reveal">
+                    <div class="blog-filters">
+                        <button class="filter-btn active" data-category="All">All</button>
+                        <button class="filter-btn" data-category="Adventure">Adventure</button>
+                        <button class="filter-btn" data-category="Luxury">Luxury</button>
+                        <button class="filter-btn" data-category="Budget">Budget</button>
+                        <button class="filter-btn" data-category="Family">Family</button>
+                    </div>
+                    <div class="blog-search">
+                        <input type="search" id="blog-search-input" placeholder="Search articles...">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                    </div>
+                </section>
+
+                <section class="blog-grid-section reveal">
+                    <div class="grid blog-grid">
+                        <article class="card blog-post-card" data-category="Adventure" data-tags="hiking mountains nature">
+                            <img src="https://images.unsplash.com/photo-1551632811-561732d1e306?w=800&q=80" alt="Hiker in the mountains">
+                            <div class="card-content">
+                                <div class="post-meta"><span class="post-category" data-category="Adventure">Adventure</span><span>Sep 05, 2025</span></div>
+                                <h4>Top 5 Hiking Trails in the Swiss Alps</h4>
+                                <p>Lace up your boots and get ready for breathtaking views...</p>
+                                <a href="blog-post.html" class="read-more-link">Read More <i class="fa-solid fa-arrow-right"></i></a>
+                            </div>
+                        </article>
+                         <article class="card blog-post-card" data-category="Luxury" data-tags="maldives resorts beach">
+                            <img src="https://images.unsplash.com/photo-1515238152791-8216bfdf89a7?w=800&q=80" alt="Overwater bungalows in the Maldives">
+                            <div class="card-content">
+                                <div class="post-meta"><span class="post-category" data-category="Luxury">Luxury</span><span>Aug 28, 2025</span></div>
+                                <h4>Unforgettable Stays: The Best Overwater Bungalows</h4>
+                                <p>Experience paradise on Earth in these stunning resorts...</p>
+                                <a href="blog-post.html" class="read-more-link">Read More <i class="fa-solid fa-arrow-right"></i></a>
+                            </div>
+                        </article>
+                         <article class="card blog-post-card" data-category="Budget" data-tags="thailand street-food travel">
+                            <img src="https://images.unsplash.com/photo-1528181304800-259b08848526?w=800&q=80" alt="Street food vendor in Thailand">
+                            <div class="card-content">
+                                <div class="post-meta"><span class="post-category" data-category="Budget">Budget</span><span>Aug 15, 2025</span></div>
+                                <h4>How to Travel Thailand on a Shoestring Budget</h4>
+                                <p>Explore the land of smiles without breaking the bank...</p>
+                                <a href="blog-post.html" class="read-more-link">Read More <i class="fa-solid fa-arrow-right"></i></a>
+                            </div>
+                        </article>
+                        <article class="card blog-post-card" data-category="Family" data-tags="disney vacation kids">
+                            <img src="https://images.unsplash.com/photo-1597466599227-9ee4a7af2a4a?w=800&q=80" alt="Castle at a theme park">
+                            <div class="card-content">
+                                <div class="post-meta"><span class="post-category" data-category="Family">Family</span><span>Jul 30, 2025</span></div>
+                                <h4>A Parent's Survival Guide to Theme Parks</h4>
+                                <p>Maximize the magic and minimize the meltdowns with these tips...</p>
+                                <a href="blog-post.html" class="read-more-link">Read More <i class="fa-solid fa-arrow-right"></i></a>
+                            </div>
+                        </article>
+                    </div>
+                    <p id="no-results-message" style="display: none; text-align: center; margin-top: 2rem;">No articles found. Try a different search or filter.</p>
+                </section>
+            </main>
+            <footer class="site-footer reveal">
+                 <div class="footer-grid">
+                    <div class="footer-section">
+                        <h3>The Trip</h3>
+                        <p>Your gateway to amazing journeys.</p>
+                    </div>
+                     <div class="footer-section">
+                        <h3>Quick Links</h3>
+                        <ul class="footer-links">
+                            <li><a href="destination.html">Destinations</a></li>
+                            <li><a href="about.html">About Us</a></li>
+                            <li><a href="blog.html">Blog</a></li>
+                             <li><a href="contact.html">Contact</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-section">
+                        <h3>Subscribe</h3>
+                        <p>Get the latest deals.</p>
+                        <form class="subscribe-form">
+                            <input type="email" placeholder="Enter email" required>
+                            <button type="submit" class="btn cta-btn">Go</button>
+                        </form>
+                    </div>
+                </div>
+                <div class="footer-bottom">
+                    <p>© 2025 The Trip. All Rights Reserved.</p>
+                </div>
+            </footer>
+        </div>
+    </div>
+    <script src="main.js" defer></script>
+</body>
+</html>

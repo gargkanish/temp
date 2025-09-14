@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gallery - The Trip</title>
+    <meta name="description" content="Explore breathtaking destinations through our curated photo gallery and virtual tours.">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🌍</text></svg>">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/photo-sphere-viewer@5/dist/index.css">
+</head>
+<body>
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+    
+    <header id="header">
+        <a href="index.html" class="logo" aria-label="The Trip Home">
+            <i class="fa-solid fa-earth-americas"></i>
+            <h1>The Trip</h1>
+        </a>
+        <nav class="header-nav" role="navigation" aria-label="Main Navigation">
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="destination.html">Destinations</a></li>
+                <li><a href="gallery.html" class="active">Gallery</a></li>
+                <li><a href="blog.html">Blog</a></li>
+                <li><a href="booking.html">Book Now</a></li>
+            </ul>
+        </nav>
+        <div class="header-right">
+            <button id="theme-toggle" class="btn theme-toggle-btn" aria-label="Toggle dark/light mode">
+                <i class="fa-solid fa-sun"></i>
+                <i class="fa-solid fa-moon"></i>
+            </button>
+            <a href="log.html" class="btn account-btn">
+                <i class="fa-regular fa-user"></i>
+                <span>Account</span>
+            </a>
+        </div>
+    </header>
+
+    <div class="main-container">
+        <nav id="nav_bar" role="navigation" aria-label="Quick Actions">
+            <ul>
+                <li><a href="itinerary-builder.html" aria-label="Itinerary Builder"><i class="fa-solid fa-pen-ruler"></i><span>Planner</span></a></li>
+                <li><a href="#" aria-label="Hotels"><i class="fa-solid fa-hotel"></i><span>Hotels</span></a></li>
+                <li><a href="#" aria-label="Trains"><i class="fa-solid fa-train"></i><span>Trains</span></a></li>
+                <li><a href="#" aria-label="Cabs"><i class="fa-solid fa-taxi"></i><span>Cabs</span></a></li>
+                <li><a href="#offers" aria-label="Offers"><i class="fa-solid fa-ellipsis"></i><span>Offers</span></a></li>
+            </ul>
+        </nav>
+
+        <div class="content-wrapper">
+            <main id="main-content" class="gallery-page-main">
+                <section class="gallery-hero reveal">
+                    <h1>Visual Journey Gallery</h1>
+                    <p class="section-subtitle">Explore breathtaking destinations through our curated collection of photos, 360° virtual tours, and interactive maps.</p>
+                </section>
+
+                <section id="gallery-filters" class="reveal">
+                    <div class="gallery-controls">
+                        <div class="filter-tabs">
+                            <button class="filter-btn active" data-filter="all">All Photos</button>
+                            <button class="filter-btn" data-filter="nature">Nature</button>
+                            <button class="filter-btn" data-filter="cities">Cities</button>
+                            <button class="filter-btn" data-filter="culture">Culture</button>
+                            <button class="filter-btn" data-filter="adventure">Adventure</button>
+                        </div>
+                        <div class="view-toggles">
+                            <button class="view-btn active" data-view="grid" aria-label="Grid view">
+                                <i class="fa-solid fa-grip"></i>
+                            </button>
+                            <button class="view-btn" data-view="masonry" aria-label="Masonry view">
+                                <i class="fa-solid fa-th"></i>
+                            </button>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="photo-gallery" class="reveal">
+                    <div class="gallery-grid" id="gallery-container">
+                        <div class="gallery-item" data-category="nature" data-location="46.5197,9.7448">
+                            <img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=600&auto=format&fit=crop&q=80" 
+                                 alt="Swiss Alps mountain landscape" loading="lazy">
+                            <div class="gallery-overlay">
+                                <h3>Swiss Alps</h3>
+                                <p>Majestic mountain peaks</p>
+                                <div class="gallery-actions">
+                                    <button class="btn-icon" onclick="openLightbox('swiss-alps')" aria-label="View larger image">
+                                        <i class="fa-solid fa-expand"></i>
+                                    </button>
+                                    <button class="btn-icon" onclick="showOnMap(46.5197, 9.7448)" aria-label="Show on map">
+                                        <i class="fa-solid fa-map-marker-alt"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="gallery-item" data-category="nature" data-location="64.0685,-21.0952">
+                            <img src="https://images.unsplash.com/photo-1539593395743-7da5ee10ff07?w=600&auto=format&fit=crop&q=80" 
+                                 alt="Northern Lights in Iceland" loading="lazy">
+                            <div class="gallery-overlay">
+                                <h3>Iceland Northern Lights</h3>
+                                <p>Aurora Borealis magic</p>
+                                <div class="gallery-actions">
+                                    <button class="btn-icon" onclick="openLightbox('northern-lights')" aria-label="View larger image">
+                                        <i class="fa-solid fa-expand"></i>
+                                    </button>
+                                    <button class="btn-icon" onclick="open360Tour('iceland-360')" aria-label="360° tour">
+                                        <i class="fa-solid fa-360-degrees"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="gallery-item" data-category="cities" data-location="35.6762,139.6503">
+                            <img src="https://images.unsplash.com/photo-1540959733332-eab4deabeeaf?w=600&auto=format&fit=crop&q=80" 
+                                 alt="Tokyo cityscape at night" loading="lazy">
+                            <div class="gallery-overlay">
+                                <h3>Tokyo Nights</h3>
+                                <p>Neon-lit metropolis</p>
+                                <div class="gallery-actions">
+                                    <button class="btn-icon" onclick="openLightbox('tokyo-night')" aria-label="View larger image">
+                                        <i class="fa-solid fa-expand"></i>
+                                    </button>
+                                    <button class="btn-icon" onclick="open360Tour('tokyo-360')" aria-label="360° tour">
+                                        <i class="fa-solid fa-360-degrees"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="gallery-item" data-category="cities" data-location="40.7589,-73.9851">
+                            <img src="https://images.unsplash.com/photo-1496442226666-8d4d0e62e6e9?w=600&auto=format&fit=crop&q=80" 
+                                 alt="New York skyline" loading="lazy">
+                            <div class="gallery-overlay">
+                                <h3>New York Skyline</h3>
+                                <p>The city that never sleeps</p>
+                                <div class="gallery-actions">
+                                    <button class="btn-icon" onclick="openLightbox('ny-skyline')" aria-label="View larger image">
+                                        <i class="fa-solid fa-expand"></i>
+                                    </button>
+                                    <button class="btn-icon" onclick="showOnMap(40.7589, -73.9851)" aria-label="Show on map">
+                                        <i class="fa-solid fa-map-marker-alt"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="gallery-item" data-category="culture" data-location="27.1751,78.0421">
+                            <img src="https://images.unsplash.com/photo-1564507592333-c60657eea523?w=600&auto=format&fit=crop&q=80" 
+                                 alt="Taj Mahal at sunrise" loading="lazy">
+                            <div class="gallery-overlay">
+                                <h3>Taj Mahal</h3>
+                                <p>Monument of eternal love</p>
+                                <div class="gallery-actions">
+                                    <button class="btn-icon" onclick="openLightbox('taj-mahal')" aria-label="View larger image">
+                                        <i class="fa-solid fa-expand"></i>
+                                    </button>
+                                    <button class="btn-icon" onclick="open360Tour('taj-360')" aria-label="360° tour">
+                                        <i class="fa-solid fa-360-degrees"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="gallery-item" data-category="culture" data-location="13.4125,103.8670">
+                            <img src="https://images.unsplash.com/photo-1539650116574-75c0c6d73f6b?w=600&auto=format&fit=crop&q=80" 
+                                 alt="Angkor Wat temple complex" loading="lazy">
+                            <div class="gallery-overlay">
+                                <h3>Angkor Wat</h3>
+                                <p>Ancient Khmer architecture</p>
+                                <div class="gallery-actions">
+                                    <button class="btn-icon" onclick="openLightbox('angkor-wat')" aria-label="View larger image">
+                                        <i class="fa-solid fa-expand"></i>
+                                    </button>
+                                    <button class="btn-icon" onclick="showOnMap(13.4125, 103.8670)" aria-label="Show on map">
+                                        <i class="fa-solid fa-map-marker-alt"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="gallery-item" data-category="adventure" data-location="-13.1631,-72.5450">
+                            <img src="https://images.unsplash.com/photo-1587595431973-160d0d94add1?w=600&auto=format&fit=crop&q=80" 
+                                 alt="Machu Picchu ancient ruins" loading="lazy">
+                            <div class="gallery-overlay">
+                                <h3>Machu Picchu</h3>
+                                <p>Lost city of the Incas</p>
+                                <div class="gallery-actions">
+                                    <button class="btn-icon" onclick="openLightbox('machu-picchu')" aria-label="View larger image">
+                                        <i class="fa-solid fa-expand"></i>
+                                    </button>
+                                    <button class="btn-icon" onclick="open360Tour('machu-360')" aria-label="360° tour">
+                                        <i class="fa-solid fa-360-degrees"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="gallery-item" data-category="adventure" data-location="27.9881,86.9250">
+                            <img src="https://images.unsplash.com/photo-1544735716-392fe2489ffa?w=600&auto=format&fit=crop&q=80" 
+                                 alt="Mount Everest base camp" loading="lazy">
+                            <div class="gallery-overlay">
+                                <h3>Mount Everest</h3>
+                                <p>World's highest peak</p>
+                                <div class="gallery-actions">
+                                    <button class="btn-icon" onclick="openLightbox('everest')" aria-label="View larger image">
+                                        <i class="fa-solid fa-expand"></i>
+                                    </button>
+                                    <button class="btn-icon" onclick="showOnMap(27.9881, 86.9250)" aria-label="Show on map">
+                                        <i class="fa-solid fa-map-marker-alt"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="gallery-item" data-category="nature" data-location="-16.2902,-67.8314">
+                            <img src="https://images.unsplash.com/photo-1544256254504-20b8e8f26a1d?w=600&auto=format&fit=crop&q=80" 
+                                 alt="Salar de Uyuni salt flats" loading="lazy">
+                            <div class="gallery-overlay">
+                                <h3>Salar de Uyuni</h3>
+                                <p>Mirror of the sky</p>
+                                <div class="gallery-actions">
+                                    <button class="btn-icon" onclick="openLightbox('salt-flats')" aria-label="View larger image">
+                                        <i class="fa-solid fa-expand"></i>
+                                    </button>
+                                    <button class="btn-icon" onclick="open360Tour('uyuni-360')" aria-label="360° tour">
+                                        <i class="fa-solid fa-360-degrees"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="interactive-map-section" class="reveal">
+                    <h2>Interactive Photo Map</h2>
+                    <p class="section-subtitle">Explore photo locations on our interactive world map. Click on markers to view geotagged photos.</p>
+                    <div id="photo-map" style="height: 500px; border-radius: 12px; overflow: hidden;"></div>
+                </section>
+
+                <section id="virtual-tours" class="reveal">
+                    <h2>360° Virtual Tours</h2>
+                    <div class="tours-grid">
+                        <div class="tour-card" onclick="open360Tour('iceland-360')">
+                            <img src="https://images.unsplash.com/photo-1539593395743-7da5ee10ff07?w=400&auto=format&fit=crop&q=80" alt="Iceland 360° tour preview">
+                            <div class="tour-overlay">
+                                <h3>Iceland Aurora</h3>
+                                <p>Experience the Northern Lights</p>
+                                <div class="tour-icon">
+                                    <i class="fa-solid fa-360-degrees"></i>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="tour-card" onclick="open360Tour('tokyo-360')">
+                            <img src="https://images.unsplash.com/photo-1540959733332-eab4deabeeaf?w=400&auto=format&fit=crop&q=80" alt="Tokyo 360° tour preview">
+                            <div class="tour-overlay">
+                                <h3>Tokyo Shibuya</h3>
+                                <p>Walk through the busiest crossing</p>
+                                <div class="tour-icon">
+                                    <i class="fa-solid fa-360-degrees"></i>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="tour-card" onclick="open360Tour('taj-360')">
+                            <img src="https://images.unsplash.com/photo-1564507592333-c60657eea523?w=400&auto=format&fit=crop&q=80" alt="Taj Mahal 360° tour preview">
+                            <div class="tour-overlay">
+                                <h3>Taj Mahal Interior</h3>
+                                <p>Step inside the monument</p>
+                                <div class="tour-icon">
+                                    <i class="fa-solid fa-360-degrees"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="before-after" class="reveal">
+                    <h2>Then & Now Comparisons</h2>
+                    <div class="comparison-slider">
+                        <div class="before-after-container">
+                            <img class="before-image" src="https://images.unsplash.com/photo-1513635269975-59663e0ac1ad?w=800&auto=format&fit=crop&q=80" alt="London historic view">
+                            <img class="after-image" src="https://images.unsplash.com/photo-1533929736458-ca588d08c8be?w=800&auto=format&fit=crop&q=80" alt="London modern view">
+                            <div class="slider-handle">
+                                <div class="slider-line"></div>
+                                <div class="slider-button">
+                                    <i class="fa-solid fa-arrows-alt-h"></i>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="comparison-info">
+                            <div class="comparison-labels">
+                                <span class="before-label">Historic London</span>
+                                <span class="after-label">Modern London</span>
+                            </div>
+                            <p>See how London's skyline has transformed over the decades</p>
+                        </div>
+                    </div>
+                </section>
+            </main>
+
+            <footer class="site-footer reveal">
+                <div class="footer-grid">
+                    <div class="footer-section">
+                        <h3>The Trip</h3>
+                        <p>Your gateway to amazing journeys.</p>
+                    </div>
+                    <div class="footer-section">
+                        <h3>Quick Links</h3>
+                        <ul class="footer-links">
+                            <li><a href="destination.html">Destinations</a></li>
+                            <li><a href="about.html">About Us</a></li>
+                            <li><a href="blog.html">Blog</a></li>
+                            <li><a href="contact.html">Contact</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-section">
+                        <h3>Subscribe</h3>
+                        <p>Get the latest deals.</p>
+                        <form class="subscribe-form">
+                            <input type="email" placeholder="Enter email" required>
+                            <button type="submit" class="btn cta-btn">Go</button>
+                        </form>
+                    </div>
+                </div>
+                <div class="footer-bottom">
+                    <p>© 2025 The Trip. All Rights Reserved.</p>
+                </div>
+            </footer>
+        </div>
+    </div>
+
+    <div id="lightbox" class="lightbox" onclick="closeLightbox()">
+        <div class="lightbox-content">
+            <button class="lightbox-close" onclick="closeLightbox()" aria-label="Close lightbox">&times;</button>
+            <img id="lightbox-image" src="" alt="">
+            <div class="lightbox-info">
+                <h3 id="lightbox-title"></h3>
+                <p id="lightbox-description"></p>
+            </div>
+            <div class="lightbox-controls">
+                <button onclick="previousImage()" aria-label="Previous image">
+                    <i class="fa-solid fa-chevron-left"></i>
+                </button>
+                <button onclick="nextImage()" aria-label="Next image">
+                    <i class="fa-solid fa-chevron-right"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div id="tour-modal" class="modal-overlay">
+        <div class="modal-container tour-modal">
+            <button class="modal-close-btn" onclick="close360Tour()" aria-label="Close 360° tour">&times;</button>
+            <div id="viewer-container" style="width: 100%; height: 70vh;"></div>
+            <div class="tour-controls">
+                <button onclick="resetView()" class="btn">Reset View</button>
+                <button onclick="toggleAutoRotate()" class="btn">Auto Rotate</button>
+                <button onclick="toggleFullscreen()" class="btn">Fullscreen</button>
+            </div>
+        </div>
+    </div>
+
+    <aside id="nav_up" role="complementary" aria-label="User Actions">
+        <nav>
+            <ul>
+                <li><a href="account.html" data-tooltip="My Account" aria-label="My Account"><i class="fa-solid fa-user-gear"></i></a></li>
+                <li><a href="contact.html" data-tooltip="Help Center" aria-label="Help Center"><i class="fa-solid fa-circle-question"></i></a></li>
+                <li><a href="#" data-tooltip="Logout" aria-label="Logout" class="logout-icon-btn"><i class="fa-solid fa-arrow-right-from-bracket"></i></a></li>
+            </ul>
+        </nav>
+    </aside>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/photo-sphere-viewer@5/dist/index.js"></script>
+    
+    <script src="main.js" defer></script>
+    <script>
+        // Gallery functionality
+        document.addEventListener('DOMContentLoaded', () => {
+            initGallery();
+            initPhotoMap();
+            initBeforeAfter();
+        });
+
+        function initGallery() {
+            // Filter functionality
+            const filterBtns = document.querySelectorAll('.filter-btn');
+            const galleryItems = document.querySelectorAll('.gallery-item');
+
+            filterBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    filterBtns.forEach(b => b.classList.remove('active'));
+                    btn.classList.add('active');
+
+                    const filter = btn.dataset.filter;
+                    
+                    galleryItems.forEach(item => {
+                        const category = item.dataset.category;
+                        if (filter === 'all' || category === filter) {
+                            item.style.display = 'block';
+                            item.style.animation = 'fadeInUp 0.6s ease-out';
+                        } else {
+                            item.style.display = 'none';
+                        }
+                    });
+                });
+            });
+
+            // View toggle functionality
+            const viewBtns = document.querySelectorAll('.view-btn');
+            const galleryContainer = document.getElementById('gallery-container');
+
+            viewBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    viewBtns.forEach(b => b.classList.remove('active'));
+                    btn.classList.add('active');
+
+                    const view = btn.dataset.view;
+                    if (view === 'masonry') {
+                        galleryContainer.style.gridTemplateColumns = 'repeat(auto-fit, minmax(200px, 1fr))';
+                        galleryContainer.style.gridAutoRows = 'auto';
+                    } else {
+                        galleryContainer.style.gridTemplateColumns = 'repeat(auto-fit, minmax(300px, 1fr))';
+                        galleryContainer.style.gridAutoRows = '300px';
+                    }
+                });
+            });
+        }
+
+        function initPhotoMap() {
+            const map = L.map('photo-map').setView([20, 0], 2);
+            
+            L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                attribution: '© OpenStreetMap contributors'
+            }).addTo(map);
+
+            // Add markers for each photo location
+            const galleryItems = document.querySelectorAll('.gallery-item[data-location]');
+            
+            galleryItems.forEach(item => {
+                const location = item.dataset.location.split(',');
+                const lat = parseFloat(location[0]);
+                const lng = parseFloat(location[1]);
+                const img = item.querySelector('img');
+                const title = item.querySelector('h3').textContent;
+
+                const marker = L.marker([lat, lng]).addTo(map);
+                marker.bindPopup(`
+                    <div style="text-align: center; min-width: 200px;">
+                        <img src="${img.src}" alt="${img.alt}" style="width: 100%; height: 150px; object-fit: cover; border-radius: 8px; margin-bottom: 8px;">
+                        <h4>${title}</h4>
+                        <button onclick="openLightbox('${img.alt}')" class="btn cta-btn" style="padding: 6px 12px; font-size: 12px;">View Photo</button>
+                    </div>
+                `);
+            });
+        }
+
+        function initBeforeAfter() {
+            const slider = document.querySelector('.before-after-container');
+            const handle = document.querySelector('.slider-handle');
+            const beforeImage = document.querySelector('.before-image');
+            
+            let isSliding = false;
+
+            function updateSlider(percentage) {
+                beforeImage.style.clipPath = `inset(0 ${100 - percentage}% 0 0)`;
+                handle.style.left = percentage + '%';
+            }
+
+            handle.addEventListener('mousedown', (e) => {
+                isSliding = true;
+                e.preventDefault();
+            });
+
+            document.addEventListener('mousemove', (e) => {
+                if (!isSliding) return;
+
+                const rect = slider.getBoundingClientRect();
+                const percentage = Math.min(Math.max(((e.clientX - rect.left) / rect.width) * 100, 0), 100);
+                updateSlider(percentage);
+            });
+
+            document.addEventListener('mouseup', () => {
+                isSliding = false;
+            });
+
+            // Initialize at 50%
+            updateSlider(50);
+        }
+
+        // Lightbox functions
+        function openLightbox(imageId) {
+            const lightbox = document.getElementById('lightbox');
+            const lightboxImage = document.getElementById('lightbox-image');
+            
+            // Find the corresponding gallery item by alt text
+            const galleryItem = Array.from(document.querySelectorAll('.gallery-item')).find(item => 
+                item.querySelector('img').alt === imageId
+            );
+            
+            if (galleryItem) {
+                const img = galleryItem.querySelector('img');
+                const overlay = galleryItem.querySelector('.gallery-overlay');
+                
+                lightboxImage.src = img.src;
+                lightboxImage.alt = img.alt;
+                document.getElementById('lightbox-title').textContent = overlay.querySelector('h3').textContent;
+                document.getElementById('lightbox-description').textContent = overlay.querySelector('p').textContent;
+            }
+            
+            lightbox.style.display = 'flex';
+            setTimeout(() => {
+                lightbox.style.opacity = '1';
+            }, 10);
+        }
+
+        function closeLightbox() {
+            const lightbox = document.getElementById('lightbox');
+            lightbox.style.opacity = '0';
+            setTimeout(() => {
+                lightbox.style.display = 'none';
+            }, 300);
+        }
+
+        function showOnMap(lat, lng) {
+            document.getElementById('photo-map').scrollIntoView({ behavior: 'smooth' });
+            // This is a placeholder; a real-world application would use the coordinates
+            // to pan the map to the correct location and open the popup.
+        }
+
+        // 360° Tour functions
+        let viewer = null;
+
+        function open360Tour(tourId) {
+            const modal = document.getElementById('tour-modal');
+            const container = document.getElementById('viewer-container');
+            
+            const tourImages = {
+                'iceland-360': 'https://photo-sphere-viewer.js.org/assets/sphere.jpg',
+                'tokyo-360': 'https://photo-sphere-viewer.js.org/assets/sphere.jpg',
+                'taj-360': 'https://photo-sphere-viewer.js.org/assets/sphere.jpg',
+                'machu-360': 'https://photo-sphere-viewer.js.org/assets/sphere.jpg',
+                'uyuni-360': 'https://photo-sphere-viewer.js.org/assets/sphere.jpg'
+            };
+            
+            modal.style.display = 'flex';
+            
+            if (viewer) {
+                viewer.destroy();
+            }
+            
+            viewer = new PhotoSphereViewer.Viewer({
+                container: container,
+                panorama: tourImages[tourId] || tourImages['iceland-360'],
+                autorotateDelay: 3000,
+                navbar: [
+                    'autorotate',
+                    'zoom',
+                    'fullscreen'
+                ]
+            });
+        }
+
+        function close360Tour() {
+            const modal = document.getElementById('tour-modal');
+            modal.style.display = 'none';
+            
+            if (viewer) {
+                viewer.destroy();
+                viewer = null;
+            }
+        }
+
+        function resetView() {
+            if (viewer) {
+                viewer.animate({ longitude: 0, latitude: 0 });
+            }
+        }
+
+        function toggleAutoRotate() {
+            if (viewer) {
+                if (viewer.isAutorotateEnabled()) {
+                    viewer.stopAutorotate();
+                } else {
+                    viewer.startAutorotate();
+                }
+            }
+        }
+
+        function toggleFullscreen() {
+            if (viewer) {
+                viewer.toggleFullscreen();
+            }
+        }
+
+        // Navigation functions for lightbox
+        let currentImageIndex = 0;
+        const galleryImages = document.querySelectorAll('.gallery-item img');
+
+        function nextImage() {
+            currentImageIndex = (currentImageIndex + 1) % galleryImages.length;
+            updateLightboxImage();
+        }
+
+        function previousImage() {
+            currentImageIndex = (currentImageIndex - 1 + galleryImages.length) % galleryImages.length;
+            updateLightboxImage();
+        }
+
+        function updateLightboxImage() {
+            const img = galleryImages[currentImageIndex];
+            const galleryItem = img.closest('.gallery-item');
+            const overlay = galleryItem.querySelector('.gallery-overlay');
+            
+            document.getElementById('lightbox-image').src = img.src;
+            document.getElementById('lightbox-image').alt = img.alt;
+            document.getElementById('lightbox-title').textContent = overlay.querySelector('h3').textContent;
+            document.getElementById('lightbox-description').textContent = overlay.querySelector('p').textContent;
+        }
+
+        // Keyboard navigation for lightbox
+        document.addEventListener('keydown', (e) => {
+            const lightbox = document.getElementById('lightbox');
+            if (lightbox.style.display === 'flex') {
+                switch (e.key) {
+                    case 'Escape':
+                        closeLightbox();
+                        break;
+                    case 'ArrowLeft':
+                        previousImage();
+                        break;
+                    case 'ArrowRight':
+                        nextImage();
+                        break;
+                }
+            }
+        });
+    </script>
+</body>
+</html>

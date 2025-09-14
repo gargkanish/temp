@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - The Trip</title>
+    <meta name="description" content="Login to your account at The Trip to access exclusive destinations and manage your bookings.">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🌍</text></svg>">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body id="page-login">
+    <header id="header">
+        <a href="index.html" title="Go to the homepage" class="logo" aria-label="The Trip Home">
+            <i class="fa-solid fa-earth-americas" aria-hidden="true"></i>
+            <h1>The Trip</h1>
+        </a>
+        <nav class="header-nav" role="navigation" aria-label="Main Navigation">
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="destination.html">Destinations</a></li>
+                <li><a href="gallery.html">Gallery</a></li>
+                <li><a href="blog.html">Blog</a></li>
+                <li><a href="deals.html">Deals</a></li>
+                <li><a href="booking.html">Book Now</a></li>
+            </ul>
+        </nav>
+        <div class="header-right">
+            <button id="theme-toggle" class="btn theme-toggle-btn" aria-label="Toggle dark/light mode">
+                <i class="fa-solid fa-sun" aria-hidden="true"></i>
+                <i class="fa-solid fa-moon" aria-hidden="true"></i>
+            </button>
+            <a href="log.html" class="btn account-btn">
+                <i class="fa-regular fa-user" aria-hidden="true"></i>
+                <span>Account</span>
+            </a>
+        </div>
+    </header>
+
+    <main class="login-container">
+        <section class="login-image-panel">
+            <div class="login-image-content">
+                <h2>Experience World-Class Journeys.</h2>
+                <p>Unlock exclusive destinations and bespoke itineraries designed just for you.</p>
+            </div>
+        </section>
+        <section class="login-form-panel">
+            <div class="login-form-content">
+                <a href="index.html" class="logo" style="justify-content: center; margin-bottom: 2rem;">
+                    <i class="fa-solid fa-earth-americas"></i><h1>The Trip</h1>
+                </a>
+                <h3>Welcome Back</h3>
+                <form class="login-form" id="loginForm" method="POST" novalidate>
+                    <div class="form-group">
+                        <label for="login-email">Email or Username</label>
+                        <input type="email" id="login-email" name="email" placeholder="u: user@example.com" required autocomplete="email">
+                        <p class="error-message" id="email-error"></p>
+                    </div>
+                    <div class="form-group login-input-group">
+                        <label for="login-password">Password</label>
+                        <input type="password" id="login-password" name="password" placeholder="p: password123" required autocomplete="current-password">
+                        <span class="password-toggle" id="password-toggle"><i class="fa-solid fa-eye"></i></span>
+                        <p class="error-message" id="password-error"></p>
+                    </div>
+                    <a href="#">Forgot Password?</a>
+                    <button type="submit" class="btn cta-btn">Sign In</button>
+                </form>
+                <div class="login-divider">or</div>
+                <div class="social-logins">
+                    <button type="button" class="btn social-btn"><i class="fa-brands fa-google"></i> Continue with Google</button>
+                    <button type="button" class="btn social-btn"><i class="fa-brands fa-apple"></i> Continue with Apple</button>
+                </div>
+            </div>
+        </section>
+    </main>
+    <script src="main.js" defer></script>
+</body>
+</html>

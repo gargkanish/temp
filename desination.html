@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Destination: Tokyo - The Trip</title>
+    <meta name="description" content="Explore Tokyo with our complete guide. Find the best time to visit, local customs, points of interest, and more.">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🌍</text></svg>">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+    <header id="header">
+        <a href="index.html" class="logo" aria-label="The Trip Home">
+            <i class="fa-solid fa-earth-americas"></i>
+            <h1>The Trip</h1>
+        </a>
+        <nav class="header-nav" role="navigation" aria-label="Main Navigation">
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="destination.html" class="active">Destinations</a></li>
+                <li><a href="blog.html">Blog</a></li>
+                <li><a href="deals.html">Deals</a></li>
+                <li><a href="booking.html">Book Now</a></li>
+            </ul>
+        </nav>
+        <div class="header-right">
+            <button id="theme-toggle" class="btn theme-toggle-btn" aria-label="Toggle dark/light mode">
+                <i class="fa-solid fa-sun"></i>
+                <i class="fa-solid fa-moon"></i>
+            </button>
+            <a href="account.html" class="btn account-btn"><i class="fa-regular fa-user"></i><span>Account</span></a>
+        </div>
+    </header>
+    
+    <div id="parallax-container">
+        <div class="parallax-layer layer-back"></div>
+        <div class="parallax-layer layer-middle"></div>
+        <div class="parallax-hero-content">
+            <h1>Tokyo, Japan</h1>
+            <p>The city where ancient traditions meet futuristic technology.</p>
+        </div>
+        <div class="parallax-layer layer-front"></div>
+    </div>
+
+    <div class="main-container" style="padding-top: 0;">
+        <nav id="nav_bar" role="navigation" aria-label="Quick Actions">
+            <ul>
+                 <li><a href="itinerary-builder.html" aria-label="Itinerary Builder"><i class="fa-solid fa-pen-ruler"></i><span>Planner</span></a></li>
+                <li><a href="#" aria-label="Hotels"><i class="fa-solid fa-hotel"></i><span>Hotels</span></a></li>
+                <li><a href="#" aria-label="Trains"><i class="fa-solid fa-train"></i><span>Trains</span></a></li>
+                <li><a href="#" aria-label="Cabs"><i class="fa-solid fa-taxi"></i><span>Cabs</span></a></li>
+                <li><a href="index.html#offers" aria-label="Offers"><i class="fa-solid fa-ellipsis"></i><span>Offers</span></a></li>
+            </ul>
+        </nav>
+        <div class="content-wrapper">
+            <main id="main-content" class="destination-page-main">
+                <section class="destination-overview reveal">
+                    <h2>Welcome to Tokyo</h2>
+                    <p class="section-subtitle">Tokyo, Japan’s bustling capital, mixes the ultramodern and the traditional, from neon-lit skyscrapers to historic temples. The opulent Meiji Shinto Shrine is known for its towering gate and surrounding woods. The Imperial Palace sits amid large public gardens. The city's many museums offer exhibits ranging from classical art (in the Tokyo National Museum) to a reconstructed kabuki theater.</p>
+                </section>
+                
+                <section class="destination-map-section reveal">
+                    <h2>Points of Interest</h2>
+                    <div class="card interactive-map-container">
+                        <img src="https://i.imgur.com/5UD8Y6v.png" alt="Map of Tokyo with points of interest" class="map-background">
+                        <div class="map-point" style="top: 45%; left: 52%;" data-tooltip="Shibuya Crossing">
+                            <i class="fa-solid fa-camera"></i>
+                        </div>
+                         <div class="map-point" style="top: 30%; left: 70%;" data-tooltip="Senso-ji Temple">
+                            <i class="fa-solid fa-torii-gate"></i>
+                        </div>
+                        <div class="map-point" style="top: 60%; left: 25%;" data-tooltip="Meiji Jingu Shrine">
+                             <i class="fa-solid fa-tree"></i>
+                        </div>
+                         <div class="map-point" style="top: 55%; left: 80%;" data-tooltip="Tokyo Skytree">
+                            <i class="fa-solid fa-tower-broadcast"></i>
+                        </div>
+                    </div>
+                </section>
+
+                <div class="grid two-col-grid reveal">
+                    <section class="best-time-section">
+                        <h2>Best Time to Visit</h2>
+                        <div class="card weather-visualizer">
+                            <div class="season" id="spring">
+                                <div class="season-label">Spring (Mar-May)</div>
+                                <div class="bar temp-bar" style="width: 70%;">15-25°C</div>
+                                <div class="bar-label">🌸 Peak cherry blossoms, mild weather. Very popular.</div>
+                            </div>
+                            <div class="season" id="summer">
+                                <div class="season-label">Summer (Jun-Aug)</div>
+                                <div class="bar temp-bar" style="width: 95%;">25-35°C</div>
+                                <div class="bar-label">☀️ Hot and humid, many festivals.</div>
+                            </div>
+                            <div class="season" id="autumn">
+                                <div class="season-label">Autumn (Sep-Nov)</div>
+                                <div class="bar temp-bar" style="width: 75%;">18-28°C</div>
+                                <div class="bar-label">🍁 Comfortable temperatures, beautiful foliage.</div>
+                            </div>
+                             <div class="season" id="winter">
+                                <div class="season-label">Winter (Dec-Feb)</div>
+                                <div class="bar temp-bar" style="width: 40%;">5-12°C</div>
+                                <div class="bar-label">❄️ Cold and dry, fewer crowds, illuminations.</div>
+                            </div>
+                        </div>
+                    </section>
+                     <section class="price-fluctuation-section">
+                        <h2>Seasonal Price Index</h2>
+                        <div class="card price-graph-container">
+                           <svg id="price-graph" viewBox="0 0 300 150">
+                                <line x1="10" y1="130" x2="290" y2="130" stroke="var(--border-subtle)" stroke-width="1"/>
+                                <line x1="10" y1="80" x2="290" y2="80" stroke="var(--border-subtle)" stroke-width="1" stroke-dasharray="2,2"/>
+                                <line x1="10" y1="30" x2="290" y2="30" stroke="var(--border-subtle)" stroke-width="1" stroke-dasharray="2,2"/>
+                                <polyline class="price-line" fill="none" stroke="var(--color-brand)" stroke-width="2" points="30,100 80,40 130,50 180,90 230,30 280,60" />
+                                <text x="30" y="145" fill="var(--text-secondary)">Win</text>
+                                <text x="80" y="145" fill="var(--text-secondary)">Spr</text>
+                                <text x="130" y="145" fill="var(--text-secondary)">Sum</text>
+                                <text x="180" y="145" fill="var(--text-secondary)">Aut</text>
+                                <text x="230" y="145" fill="var(--text-secondary)">Hol</text>
+                           </svg>
+                           <div class="graph-legend">
+                               <span>Price Low</span>
+                               <span>Price High</span>
+                           </div>
+                        </div>
+                    </section>
+                </div>
+
+                <div class="grid two-col-grid reveal">
+                    <section class="customs-etiquette">
+                        <h2>Local Customs & Etiquette</h2>
+                        <div class="card">
+                           <ul>
+                                <li><i class="fa-solid fa-handshake-slash"></i><strong>Bowing over Handshakes:</strong> A bow is the traditional greeting. The deeper the bow, the more respect is shown.</li>
+                                <li><i class="fa-solid fa-yen-sign"></i><strong>No Tipping:</strong> Tipping is not customary in Japan and can sometimes be considered rude. Excellent service is standard.</li>
+                                <li><i class="fa-solid fa-train-subway"></i><strong>Quiet on Public Transport:</strong> Avoid loud conversations and phone calls on trains and buses.</li>
+                                <li><i class="fa-solid fa-utensils"></i><strong>Chopstick Etiquette:</strong> Never stick your chopsticks upright in a bowl of rice, as this is associated with funeral rites.</li>
+                           </ul>
+                        </div>
+                    </section>
+                    <section class="cost-breakdown">
+                        <h2>Daily Cost Breakdown</h2>
+                        <div class="card">
+                            <div class="cost-style">
+                                <h4><i class="fa-solid fa-person-shelter"></i> Budget Traveler</h4>
+                                <p><strong>~$75/day.</strong> Hostels, convenience store meals, and extensive use of public transport.</p>
+                            </div>
+                            <div class="cost-style">
+                                <h4><i class="fa-solid fa-briefcase"></i> Mid-Range Traveler</h4>
+                                <p><strong>~$150/day.</strong> Business hotels, casual restaurants, and occasional taxi rides.</p>
+                            </div>
+                            <div class="cost-style">
+                                <h4><i class="fa-solid fa-gem"></i> Luxury Traveler</h4>
+                                <p><strong>~$400+/day.</strong> High-end hotels, fine dining, private tours, and premium experiences.</p>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+
+                <section class="destination-gallery reveal">
+                    <h2>Gallery</h2>
+                    <div class="gallery-grid-condensed">
+                        <div class="gallery-item-condensed"><img src="https://images.unsplash.com/photo-1542051841857-5f90071e7989?w=800&q=80" alt="Busy Shibuya crossing in Tokyo at night"></div>
+                        <div class="gallery-item-condensed"><img src="https://images.unsplash.com/photo-1536098561742-ca998e48cbcc?w=800&q=80" alt="Senso-ji Temple"></div>
+                        <div class="gallery-item-condensed"><img src="https://images.unsplash.com/photo-1579525159428-568b2095a0a4?w=800&q=80" alt="Fushimi Inari Shrine"></div>
+                        <div class="gallery-item-condensed"><img src="https://images.unsplash.com/photo-1503899036084-c55cdd92da26?w=800&q=80" alt="Tokyo street food"></div>
+                    </div>
+                </section>
+
+            </main>
+            <footer class="site-footer reveal">
+                 <div class="footer-grid">
+                    <div class="footer-section">
+                        <h3>The Trip</h3>
+                        <p>Your gateway to amazing journeys.</p>
+                    </div>
+                     <div class="footer-section">
+                        <h3>Quick Links</h3>
+                        <ul class="footer-links">
+                            <li><a href="destination.html">Destinations</a></li>
+                            <li><a href="about.html">About Us</a></li>
+                            <li><a href="blog.html">Blog</a></li>
+                             <li><a href="contact.html">Contact</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-section">
+                        <h3>Subscribe</h3>
+                        <p>Get the latest deals.</p>
+                        <form class="subscribe-form">
+                            <input type="email" placeholder="Enter email" required>
+                            <button type="submit" class="btn cta-btn">Go</button>
+                        </form>
+                    </div>
+                </div>
+                <div class="footer-bottom">
+                    <p>© 2025 The Trip. All Rights Reserved.</p>
+                </div>
+            </footer>
+        </div>
+    </div>
+    <script src="main.js" defer></script>
+</body>
+</html>

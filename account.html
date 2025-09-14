@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Account - The Trip</title>
+    <meta name="description" content="Manage your profile, view your bookings, and customize your settings on The Trip.">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🌍</text></svg>">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+    <header id="header">
+        <a href="index.html" class="logo" aria-label="The Trip Home">
+            <i class="fa-solid fa-earth-americas"></i>
+            <h1>The Trip</h1>
+        </a>
+        <nav class="header-nav" role="navigation" aria-label="Main Navigation">
+           <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="destination.html">Destinations</a></li>
+                <li><a href="blog.html">Blog</a></li>
+                <li><a href="deals.html">Deals</a></li>
+                <li><a href="booking.html">Book Now</a></li>
+            </ul>
+        </nav>
+        <div class="header-right">
+            <button id="theme-toggle" class="btn theme-toggle-btn" aria-label="Toggle dark/light mode">
+                <i class="fa-solid fa-sun"></i>
+                <i class="fa-solid fa-moon"></i>
+            </button>
+            <a href="account.html" class="btn account-btn active"><i class="fa-regular fa-user"></i><span>Account</span></a>
+        </div>
+    </header>
+    <div class="main-container">
+        <nav id="nav_bar" role="navigation" aria-label="Quick Actions">
+            <ul>
+                <li><a href="itinerary-builder.html" aria-label="Itinerary Builder"><i class="fa-solid fa-pen-ruler"></i><span>Planner</span></a></li>
+                <li><a href="#" aria-label="Hotels"><i class="fa-solid fa-hotel"></i><span>Hotels</span></a></li>
+                <li><a href="#" aria-label="Trains"><i class="fa-solid fa-train"></i><span>Trains</span></a></li>
+                <li><a href="#" aria-label="Cabs"><i class="fa-solid fa-taxi"></i><span>Cabs</span></a></li>
+                <li><a href="index.html#offers" aria-label="Offers"><i class="fa-solid fa-ellipsis"></i><span>Offers</span></a></li>
+            </ul>
+        </nav>
+        <div class="content-wrapper">
+            <main id="main-content" class="account-page-main">
+                <section class="account-hero reveal">
+                    <div class="profile-header">
+                        <img src="https://i.pravatar.cc/150?u=user@example.com" alt="User Avatar" class="profile-avatar">
+                        <div class="profile-info">
+                            <h2>Welcome, Alex Johnson!</h2>
+                            <p>user@example.com</p>
+                        </div>
+                    </div>
+                </section>
+                
+                <section class="account-dashboard reveal">
+                    <h2>Dashboard</h2>
+                     <div class="grid account-grid">
+                        <a href="#" class="card account-card">
+                            <i class="fa-solid fa-user-pen"></i>
+                            <h3>Edit Profile</h3>
+                            <p>Update personal info.</p>
+                        </a>
+                        <a href="#" class="card account-card">
+                            <i class="fa-solid fa-briefcase"></i>
+                            <h3>My Bookings</h3>
+                            <p>View upcoming trips.</p>
+                        </a>
+                        <a href="#" class="card account-card">
+                            <i class="fa-solid fa-heart"></i>
+                            <h3>Wishlist</h3>
+                            <p>See saved destinations.</p>
+                        </a>
+                         <a href="#" class="card account-card">
+                            <i class="fa-solid fa-bell"></i>
+                            <h3>Notifications</h3>
+                            <p>Manage your alerts.</p>
+                        </a>
+                    </div>
+                </section>
+
+                <section class="travel-stats reveal">
+                    <div class="grid" style="grid-template-columns: 2fr 1fr;">
+                        <div class="card travel-map-container">
+                            <h3>My Travel Map</h3>
+                            <p class="section-subtitle" style="margin: 0 auto 1rem;">Countries Visited: <span id="country-count">3</span></p>
+                            <div id="user-travel-map">
+                                </div>
+                        </div>
+                        <div class="card badges-container">
+                            <h3>My Badges</h3>
+                            <div class="badges-grid">
+                                <div class="badge" data-tooltip="First Trip Booked!">
+                                    <i class="fa-solid fa-award"></i>
+                                    <span>First Trip</span>
+                                </div>
+                                <div class="badge" data-tooltip="Visited 3+ Countries">
+                                    <i class="fa-solid fa-earth-americas"></i>
+                                    <span>Globetrotter</span>
+                                </div>
+                                <div class="badge earned" data-tooltip="Booked an adventure tour">
+                                    <i class="fa-solid fa-person-hiking"></i>
+                                    <span>Adventurer</span>
+                                </div>
+                                 <div class="badge earned" data-tooltip="Visited an Asian country">
+                                    <i class="fa-solid fa-torii-gate"></i>
+                                    <span>Asia Explorer</span>
+                                </div>
+                                <div class="badge">
+                                    <i class="fa-solid fa-snowflake"></i>
+                                    <span>Arctic Ready</span>
+                                </div>
+                                 <div class="badge earned" data-tooltip="Visited a European country">
+                                    <i class="fa-solid fa-landmark"></i>
+                                    <span>Euro Expert</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                
+                <section class="activity-feed-section reveal">
+                    <h2>Recent Activity</h2>
+                    <ul class="activity-feed">
+                        <li class="feed-item">
+                            <i class="fa-solid fa-comment-dots"></i>
+                            <p>You commented on the blog post <a href="blog-post.html">"A Week in Tokyo"</a>: "Great tips, thanks!"</p>
+                            <span class="feed-timestamp">2 days ago</span>
+                        </li>
+                        <li class="feed-item">
+                            <i class="fa-solid fa-star"></i>
+                            <p>You reviewed your stay at <strong>Azure Palms Resort, Bali</strong>: ★★★★★</p>
+                            <span class="feed-timestamp">1 week ago</span>
+                        </li>
+                        <li class="feed-item">
+                            <i class="fa-solid fa-briefcase"></i>
+                            <p>Your trip to <strong>Paris, France</strong> was completed.</p>
+                            <span class="feed-timestamp">3 weeks ago</span>
+                        </li>
+                    </ul>
+                </section>
+            </main>
+            <footer class="site-footer reveal">
+                 <div class="footer-grid">
+                    <div class="footer-section">
+                        <h3>The Trip</h3>
+                        <p>Your gateway to amazing journeys.</p>
+                    </div>
+                     <div class="footer-section">
+                        <h3>Quick Links</h3>
+                        <ul class="footer-links">
+                            <li><a href="destination.html">Destinations</a></li>
+                            <li><a href="about.html">About Us</a></li>
+                            <li><a href="blog.html">Blog</a></li>
+                             <li><a href="contact.html">Contact</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-section">
+                        <h3>Subscribe</h3>
+                        <p>Get the latest deals.</p>
+                        <form class="subscribe-form">
+                            <input type="email" placeholder="Enter email" required>
+                            <button type="submit" class="btn cta-btn">Go</button>
+                        </form>
+                    </div>
+                </div>
+                <div class="footer-bottom">
+                    <p>© 2025 The Trip. All Rights Reserved.</p>
+                </div>
+            </footer>
+        </div>
+    </div>
+    <script src="main.js" defer></script>
+</body>
+</html>

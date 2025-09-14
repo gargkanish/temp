@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Travel Deals - The Trip</title>
+    <meta name="description" content="Find exclusive, limited-time travel deals and set price alerts for your dream destinations with The Trip.">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🌍</text></svg>">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+    <header id="header">
+        <a href="index.html" class="logo" aria-label="The Trip Home">
+            <i class="fa-solid fa-earth-americas"></i>
+            <h1>The Trip</h1>
+        </a>
+        <nav class="header-nav" role="navigation" aria-label="Main Navigation">
+           <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="destination.html">Destinations</a></li>
+                <li><a href="blog.html">Blog</a></li>
+                <li><a href="deals.html" class="active">Deals</a></li>
+                <li><a href="booking.html">Book Now</a></li>
+            </ul>
+        </nav>
+        <div class="header-right">
+            <button id="theme-toggle" class="btn theme-toggle-btn" aria-label="Toggle dark/light mode">
+                <i class="fa-solid fa-sun"></i>
+                <i class="fa-solid fa-moon"></i>
+            </button>
+            <a href="account.html" class="btn account-btn"><i class="fa-regular fa-user"></i><span>Account</span></a>
+        </div>
+    </header>
+    <div class="main-container">
+        <nav id="nav_bar" role="navigation" aria-label="Quick Actions">
+            <ul>
+                 <li><a href="itinerary-builder.html" aria-label="Itinerary Builder"><i class="fa-solid fa-pen-ruler"></i><span>Planner</span></a></li>
+                <li><a href="#" aria-label="Hotels"><i class="fa-solid fa-hotel"></i><span>Hotels</span></a></li>
+                <li><a href="#" aria-label="Trains"><i class="fa-solid fa-train"></i><span>Trains</span></a></li>
+                <li><a href="#" aria-label="Cabs"><i class="fa-solid fa-taxi"></i><span>Cabs</span></a></li>
+                <li><a href="index.html#offers" aria-label="Offers"><i class="fa-solid fa-ellipsis"></i><span>Offers</span></a></li>
+            </ul>
+        </nav>
+        <div class="content-wrapper">
+            <main id="main-content" class="deals-page-main">
+                <section class="deals-hero reveal">
+                    <h2>Exclusive Travel Deals</h2>
+                    <p class="section-subtitle">Don't miss out! These limited-time offers are your ticket to an unforgettable adventure at an unbeatable price.</p>
+                </section>
+                
+                <section class="deals-grid-section reveal">
+                    <div class="grid deals-grid">
+                        <div class="card deal-card">
+                            <img src="https://images.unsplash.com/photo-1533929736458-ca588d08c8be?w=800&q=80" alt="Hot air balloons in Cappadocia">
+                            <div class="deal-content">
+                                <h3>40% Off Cappadocia Hot Air Balloon Experience</h3>
+                                <div class="deal-pricing">
+                                    <span class="original-price">$250</span>
+                                    <span class="deal-price">$150</span>
+                                </div>
+                                <div class="countdown-timer" data-end-date="2025-09-15T23:59:59">
+                                    <div class="timer-segment">
+                                        <span class="timer-value days">00</span>
+                                        <span class="timer-label">Days</span>
+                                    </div>
+                                    <div class="timer-segment">
+                                        <span class="timer-value hours">00</span>
+                                        <span class="timer-label">Hours</span>
+                                    </div>
+                                    <div class="timer-segment">
+                                        <span class="timer-value minutes">00</span>
+                                        <span class="timer-label">Mins</span>
+                                    </div>
+                                    <div class="timer-segment">
+                                        <span class="timer-value seconds">00</span>
+                                        <span class="timer-label">Secs</span>
+                                    </div>
+                                </div>
+                                <a href="booking.html" class="btn cta-btn">Claim Deal</a>
+                            </div>
+                        </div>
+
+                         <div class="card deal-card">
+                            <img src="https://images.unsplash.com/photo-1506973035872-a4ec16b8e8d9?w=800&q=80" alt="Beach in Thailand">
+                            <div class="deal-content">
+                                <h3>Thailand Island Hopping: 5 Nights for $499</h3>
+                                <div class="deal-pricing">
+                                    <span class="original-price">$750</span>
+                                    <span class="deal-price">$499</span>
+                                </div>
+                                <div class="countdown-timer" data-end-date="2025-09-20T23:59:59">
+                                      <div class="timer-segment">
+                                        <span class="timer-value days">00</span>
+                                        <span class="timer-label">Days</span>
+                                    </div>
+                                    <div class="timer-segment">
+                                        <span class="timer-value hours">00</span>
+                                        <span class="timer-label">Hours</span>
+                                    </div>
+                                    <div class="timer-segment">
+                                        <span class="timer-value minutes">00</span>
+                                        <span class="timer-label">Mins</span>
+                                    </div>
+                                    <div class="timer-segment">
+                                        <span class="timer-value seconds">00</span>
+                                        <span class="timer-label">Secs</span>
+                                    </div>
+                                </div>
+                                <a href="booking.html" class="btn cta-btn">Claim Deal</a>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="price-alert-section reveal">
+                    <h2>Never Miss a Price Drop</h2>
+                    <div class="card price-alert-card">
+                        <div class="price-alert-content">
+                             <h3>Set a Price Alert</h3>
+                            <p>Tell us your dream trip and budget, and we'll notify you the moment the price is right.</p>
+                        </div>
+                        <form id="price-alert-form" class="price-alert-form">
+                            <div class="form-group">
+                                <label for="alert-destination">Destination</label>
+                                <input type="text" id="alert-destination" placeholder="e.g., Paris to New York" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="alert-price">Desired Price (USD)</label>
+                                <input type="number" id="alert-price" placeholder="e.g., 500" required>
+                            </div>
+                             <button type="submit" class="btn cta-btn">Set Alert</button>
+                        </form>
+                    </div>
+                </section>
+            </main>
+            <footer class="site-footer reveal">
+                 <div class="footer-grid">
+                    <div class="footer-section">
+                        <h3>The Trip</h3>
+                        <p>Your gateway to amazing journeys.</p>
+                    </div>
+                     <div class="footer-section">
+                        <h3>Quick Links</h3>
+                        <ul class="footer-links">
+                            <li><a href="destination.html">Destinations</a></li>
+                            <li><a href="about.html">About Us</a></li>
+                            <li><a href="blog.html">Blog</a></li>
+                             <li><a href="contact.html">Contact</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-section">
+                        <h3>Subscribe</h3>
+                        <p>Get the latest deals.</p>
+                        <form class="subscribe-form">
+                            <input type="email" placeholder="Enter email" required>
+                            <button type="submit" class="btn cta-btn">Go</button>
+                        </form>
+                    </div>
+                </div>
+                <div class="footer-bottom">
+                    <p>© 2025 The Trip. All Rights Reserved.</p>
+                </div>
+            </footer>
+        </div>
+    </div>
+    <script src="main.js" defer></script>
+</body>
+</html>

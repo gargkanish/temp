@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Booking Your Trip - The Trip</title>
+    <meta name="description" content="Explore, customize, and securely book your next adventure with The Trip.">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🌍</text></svg>">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body id="page-booking">
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+    <header id="header">
+        <a href="index.html" class="logo" aria-label="The Trip Home"><i class="fa-solid fa-earth-americas"></i><h1>The Trip</h1></a>
+        <nav class="header-nav" role="navigation" aria-label="Main Navigation">
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="contact.html">Contact Us</a></li>
+                <li><a href="booking.html" class="active">Book Now</a></li>
+            </ul>
+        </nav>
+        <div class="header-right">
+            <button id="theme-toggle" class="btn theme-toggle-btn" aria-label="Toggle dark/light mode"><i class="fa-solid fa-sun"></i><i class="fa-solid fa-moon"></i></button>
+            <a href="log.html" class="btn account-btn"><i class="fa-regular fa-user"></i><span>Account</span></a>
+        </div>
+    </header>
+    <div class="main-container">
+        <nav id="nav_bar" role="navigation" aria-label="Quick Actions">
+            </nav>
+        <div class="content-wrapper">
+            <main id="main-content" class="booking-page-main">
+                <section class="booking-hero reveal container">
+                    <h2 class="section-title">Explore & Book Your Next Adventure</h2>
+                    <p class="section-subtitle">Find unforgettable experiences and things to do in cities around the globe. Your journey begins with a single click.</p>
+                </section>
+                
+                <section id="destinations-booking" class="reveal container">
+                    <div class="grid">
+                        <article class="card booking-destination-card">
+                            <img src="https://images.unsplash.com/photo-1559386081-325882507af7?w=900&auto=format&fit=crop" alt="Vibrant nightclub in Ibiza" />
+                            <div class="card-content"><h3>Ibiza, Spain</h3><small>World-famous DJs & Beach Clubs</small><a href="#payment-modal" class="btn cta-btn">Book Now</a></div>
+                        </article>
+                        </div>
+                </section>
+
+                <section class="faq-section reveal container">
+                    <h2 class="section-title">Frequently Asked Questions</h2>
+                    <div class="faq-container">
+                        <details class="faq-item">
+                            <summary class="faq-question"><span>What is the cancellation policy?</span><span class="icon"><i class="fa-solid fa-chevron-down"></i></span></summary>
+                            <div class="faq-answer"><p>Most bookings offer free cancellation up to 24 hours before the activity starts. Please check the specific details on the activity page.</p></div>
+                        </details>
+                        </div>
+                </section>
+            </main>
+            <footer class="site-footer reveal">
+                </footer>
+        </div>
+    </div>
+    
+    <div class="modal-overlay" id="payment-modal" role="dialog" aria-modal="true">
+        <div class="modal-container">
+            <button class="modal-close-btn" aria-label="Close payment window">&times;</button>
+            <div class="modal-header">
+                <h2>Secure Payment</h2>
+                <p class="disclaimer"><i class="fa-solid fa-triangle-exclamation"></i> This is a UI demonstration. Do not enter real card details.</p>
+            </div>
+            <form class="payment-form" id="payment-form">
+                <div class="form-group"><label for="card-name">Name on Card</label><input type="text" id="card-name" placeholder="John M. Doe" required></div>
+                <div class="form-group"><label for="card-number">Card Number</label><input type="text" id="card-number" placeholder="1234 5678 9876 5432" required></div>
+                <div style="display: flex; gap: 1rem;">
+                    <div class="form-group" style="flex: 1;"><label for="expiry-date">Expiry Date</label><input type="text" id="expiry-date" placeholder="MM / YY" required></div>
+                    <div class="form-group" style="flex: 1;"><label for="cvc">CVC</label><input type="text" id="cvc" placeholder="123" required></div>
+                </div>
+                <button type="submit" class="btn cta-btn" style="width: 100%;">Pay Now</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="main.js" defer></script>
+</body>
+</html>
